@@ -101,7 +101,8 @@
       const value = params.get(key) || '';
       return /^[a-z][a-z0-9_-]{0,39}$/i.test(value) && !/\d{7}/.test(value) ? value : '';
     }
-    let source = slug('utm_source');
+    const tag = slug('utm_source');
+    let source = tag;
     if (!source && document.referrer) {
       const known = ['linkedin.com', 'lnkd.in', 'github.com', 'google.com', 'bing.com', 'duckduckgo.com',
         't.me', 'telegram.org', 'itch.io', 'steampowered.com', 'x.com', 't.co', 'reddit.com', 'facebook.com'];
@@ -112,7 +113,7 @@
         }
       } catch {}
     }
-    return { source: source || 'Direct', campaign: slug('utm_campaign') };
+    return { tagged: Boolean(tag), source: source || 'Direct', campaign: slug('utm_campaign') };
   }
 
   function device() {
@@ -128,8 +129,12 @@
   function sessionFor(now) {
     let saved;
     try { saved = JSON.parse(sessionStorage.getItem(sessionKey)); } catch {}
-    if (saved?.sid && now - saved.last < idleLimit) return saved;
-    return { sid: crypto.randomUUID(), ...attribution(), last: now };
+    const { tagged, source, campaign } = attribution();
+    // A tagged link from the PDF can reopen a tab with a different source.
+    // Keep the visit on internal navigation and reloads of the same link.
+    if (saved?.sid && now - saved.last < idleLimit &&
+        (!tagged || (saved.source === source && saved.campaign === campaign))) return saved;
+    return { sid: crypto.randomUUID(), source, campaign, last: now };
   }
 
   function send(type, label) {

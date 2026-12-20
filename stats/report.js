@@ -38,6 +38,7 @@ const deviceNames = new Map([
   ['unknown', 'Не определено'], ['other', 'Другое'],
 ]);
 const sourceNames = new Map([
+  ['cv_pdf', 'Резюме (PDF)'],
   ['direct', 'Прямой переход'], ['none', 'Прямой переход'], ['unknown', 'Не определён'],
 ]);
 const categoryEmpty = {
