@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="./assets/controller.svg">
   <link rel="preload" href="./assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/site.css?v=2">
+  <link rel="stylesheet" href="./assets/site.css?v=3">
   <script defer src="./assets/site.js?v=2"></script>
 </head>
 <body id="top">
@@ -28,7 +28,10 @@
         <a href="./experience/">Experience</a>
         <a href="./projects/">Pet Projects</a>
       </nav>
-      <a class="btn contact-button" href="mailto:kekchpekk@gmail.com" data-contact><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#mail"></use></svg>Get in touch</a>
+      <div class="header-actions">
+        <a class="btn primary" href="./assets/Nikolai-Selivanov-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#download"></use></svg>Download CV</a>
+        <a class="btn contact-button" href="mailto:kekchpekk@gmail.com" data-contact><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#mail"></use></svg>Get in touch</a>
+      </div>
       <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
         <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg>
       </button>
@@ -48,13 +51,10 @@
           <h1 id="name">Nikolai Selivanov</h1>
           <p class="role">Senior Unity Developer<span class="cursor" aria-hidden="true">_</span></p>
           <p class="pitch">In 8+ years of software engineering, I’ve led Unity teams, shipped mobile games and released Unlucky Mummy on Steam. I use Codex daily to test game mechanics and refine UI and UX.</p>
-          <div class="actions">
-            <a class="btn primary" href="./assets/Nikolai-Selivanov-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#download"></use></svg>Download CV</a>
-            <div class="socials">
-              <a class="social" href="https://www.linkedin.com/in/nikolai-selivanov-85a6861a9/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#linkedin"></use></svg></a>
-              <a class="social" href="https://github.com/kekchpek" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#github"></use></svg></a>
-              <a class="social" href="https://t.me/kek_chpek" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#telegram"></use></svg></a>
-            </div>
+          <div class="socials">
+            <a class="social" href="https://www.linkedin.com/in/nikolai-selivanov-85a6861a9/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#linkedin"></use></svg><span>LinkedIn</span></a>
+            <a class="social" href="https://github.com/kekchpek" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#github"></use></svg><span>GitHub</span></a>
+            <a class="social" href="https://t.me/kek_chpek" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#telegram"></use></svg><span>Telegram</span></a>
           </div>
         </div>
         <img class="blueprint" src="./assets/scene.svg" alt="" width="580" height="420">
@@ -115,6 +115,15 @@
         </article>
       </div>
     </section>
+    <section class="container ai-note" id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">Why I’m optimistic <span>about AI</span></h2>
+      <p>With Codex, I can try several versions of a game mechanic in Unity while the idea is still fresh. That gives me more time for the details players notice. Does a hammer strike feel satisfying? Can you tell what an upgrade does at a glance? At Supono, I’m exploring how an <a href="./experience/#supono">AI playtesting agent</a> can help our team catch bugs earlier.</p>
+      <a class="site-source" href="https://github.com/kekchpek/online-cv" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#code-xml"></use></svg>
+        I built this site with Codex
+        <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"></use></svg>
+      </a>
+    </section>
     <section class="container home-links" aria-label="More about me">
       <a href="./experience/">
         <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#briefcase-business"></use></svg>
@@ -131,7 +140,6 @@
   <footer>
     <div class="container footer-row">
       <span>© 2026 Nikolai Selivanov</span>
-      <a class="credit" href="https://github.com/kekchpek/online-cv" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#code-xml"></use></svg> Built with OpenAI Codex</a>
       <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up"></use></svg></a>
     </div>
   </footer>

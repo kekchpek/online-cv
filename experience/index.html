@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="../assets/controller.svg">
   <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=2">
+  <link rel="stylesheet" href="../assets/site.css?v=3">
   <script defer src="../assets/site.js?v=2"></script>
 </head>
 <body id="top">
@@ -28,7 +28,10 @@
         <a href="../experience/" aria-current="page">Experience</a>
         <a href="../projects/">Pet Projects</a>
       </nav>
-      <a class="btn contact-button" href="mailto:kekchpekk@gmail.com" data-contact><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"></use></svg>Get in touch</a>
+      <div class="header-actions">
+        <a class="btn primary" href="../assets/Nikolai-Selivanov-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>Download CV</a>
+        <a class="btn contact-button" href="mailto:kekchpekk@gmail.com" data-contact><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"></use></svg>Get in touch</a>
+      </div>
       <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#x"></use></svg>
       </button>
@@ -36,9 +39,8 @@
   </header>
   <main id="main">
     <div class="container subpage">
-      <div class="page-heading heading-row">
+      <div class="page-heading">
         <h1>Experience<span>.</span></h1>
-        <a class="btn primary" href="../assets/Nikolai-Selivanov-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>Download CV</a>
       </div>
       <div class="career">
         <div class="timeline">
@@ -46,7 +48,7 @@
             <p class="date">Aug 2026 – Present</p>
             <h2>Supono Holdings</h2>
             <h3>Senior AI Integration Engineer</h3>
-            <p>I build tools for game teams in Python and C#. My testing agent runs an app in an emulator, reads the screen and plays through the game to look for bugs.</p>
+            <p>I build tools for game teams in Python and C#. My current focus is an AI playtesting agent that reads the screen and plays through mobile games in an emulator to find bugs.</p>
             <p>I also built a shared Unity framework that lets our games promote one another.</p>
           </article>
           <article id="playrix">
