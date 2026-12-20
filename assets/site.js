@@ -1,3 +1,19 @@
+// Bookmarks from the previous split between games and work experience.
+if (document.getElementById('unlucky-mummy')) {
+  const previousSections = new Map([
+    ['#homescapes', '../experience/#playrix'],
+    ['#mighty-match', '../experience/#finespace'],
+    ['#commercial', '../experience/#playrix'],
+    ['#personal', '#unlucky-mummy']
+  ]);
+  function followOldBookmark() {
+    const destination = previousSections.get(location.hash);
+    if (destination) location.replace(destination);
+  }
+  followOldBookmark();
+  window.addEventListener('hashchange', followOldBookmark);
+}
+
 const menu = document.querySelector('.menu-button');
 const nav = document.querySelector('#navigation');
 const contact = document.querySelector('#contact');
