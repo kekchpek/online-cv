@@ -1,5 +1,6 @@
 import { validEvent, saveEvent, report, prune } from './analytics.mjs';
 import { serveGame } from './game.mjs';
+import { repoStars } from './stars.mjs';
 
 const cookieName = '__Host-cvstats';
 const maxAge = 30 * 86400;
@@ -94,6 +95,7 @@ async function api(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/stars') return repoStars(request);
     if (url.pathname.startsWith('/api/')) return api(request, env, url);
     return (await serveGame(request, env)) ?? env.ASSETS.fetch(request);
   },

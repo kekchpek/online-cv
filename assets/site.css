@@ -296,6 +296,18 @@ a.metric:hover strong { text-decoration: underline; text-underline-offset: 4px; 
 .jam-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 11px; }
 .jam-links a { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 14px; color: var(--mint); }
 .jam-links a:hover { color: var(--heading); }
+.repo-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 8px;
+  border-left: 1px solid #ffffff36;
+  font-variant-numeric: tabular-nums;
+  color: var(--heading);
+  line-height: 1.1;
+}
+.repo-stars::before { content: "★"; color: #ffd269; font: 16px/1 system-ui, sans-serif; }
+.jam-links .repo-stars { padding-left: 6px; gap: 3px; }
 .jam .icon { width: 16px; height: 16px; }
 .award .icon { margin-right: 2px; vertical-align: -3px; }
 
