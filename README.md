@@ -1,20 +1,20 @@
 # Nikolai Selivanov · Unity portfolio
 
-[Portfolio](https://online-cv.kekchpekk.workers.dev/) · [Experience](https://online-cv.kekchpekk.workers.dev/experience/) · [Pet Projects](https://online-cv.kekchpekk.workers.dev/projects/) · [Open source](https://online-cv.kekchpekk.workers.dev/projects/#open-source) · [Play Smith Clicker](https://online-cv.kekchpekk.workers.dev/games/smith-clicker/)
+[Portfolio](https://nselivanov.pages.dev/) · [Experience](https://nselivanov.pages.dev/experience/) · [Pet Projects](https://nselivanov.pages.dev/projects/) · [Open source](https://nselivanov.pages.dev/projects/#open-source) · [Play Smith Clicker](https://nselivanov.pages.dev/games/smith-clicker/)
 
-Cloudflare Workers hosts the site and API. [GitHub Pages](https://kekchpek.github.io/online-cv/) still publishes the root of `master` for existing links, including the link in the PDF. Keep navigation and assets relative so both addresses work.
+Cloudflare Pages serves the main site at `nselivanov.pages.dev`. Its service binding forwards the API and large Unity download to the `online-cv` Worker. Both hosts use the same analytics database. The [original Worker](https://online-cv.kekchpekk.workers.dev/) and [GitHub Pages](https://kekchpek.github.io/online-cv/) still work for existing links. Keep navigation and assets relative.
 
 ## Publishing
 
-Use Node.js 24 and run `npm ci`. Run `npm test` before publishing. The Worker build copies public assets into `dist/` and splits the large Unity data file into pieces below the Cloudflare file limit. The Worker streams the original bytes back under the original filename. Do not commit `dist/`.
+Use Node.js 24 and run `npm ci`. Run `npm test` before publishing. The Worker build copies public assets into `dist/` and `pages/dist/` and splits the large Unity data file into pieces below the Cloudflare file limit. The Worker streams the original bytes back under the original filename. Do not commit `dist/`.
 
 - For local development, run `npx wrangler d1 migrations apply DB --local` and `npm run dev`. Append `?test_analytics=1` to a local page to test data collection with the local database. Use an independent random `STATS_KEY` of at least 32 characters in the ignored `.dev.vars` file for a local dashboard.
-- For Cloudflare, sign in with `npx wrangler login --scopes account:read user:read workers_scripts:write d1:write` if needed. Apply any new migrations with `npx wrangler d1 migrations apply DB --remote`. Publish with `npm run deploy`.
-- Push to `master` separately to update the GitHub Pages copy. Add new event labels to `worker/labels.json` before publishing new buttons. If the Worker hostname changes, update the tracker, canonical and social links together.
+- For Cloudflare, sign in with `npx wrangler login --scopes account:read user:read pages:write workers_scripts:write d1:write` if needed. Apply any new migrations with `npx wrangler d1 migrations apply DB --remote`. Publish both the Worker and Pages with `npm run deploy`. The Worker build prepares both output directories.
+- Push to `master` separately to update the GitHub Pages copy. Add new event labels to `worker/labels.json` before publishing new buttons. When changing the primary hostname, update the tracker, share link builder, canonical and social links, the PDF, and any local login shortcut together.
 
 ## Analytics
 
-The owner can sign in at [the private dashboard](https://online-cv.kekchpekk.workers.dev/stats/). The HTML shell is public. Reporting requires an authenticated session. To rotate the owner key, generate a fresh random 256-bit value in a password manager and use `npx wrangler secret put STATS_KEY`. Rotation invalidates existing sessions and login shortcuts. Keep all keys and shortcuts outside this repository.
+The owner can sign in at [the private dashboard](https://nselivanov.pages.dev/stats/). The HTML shell is public. Reporting requires an authenticated session. To rotate the owner key, generate a fresh random 256-bit value in a password manager and use `npx wrangler secret put STATS_KEY`. Rotation invalidates existing sessions and login shortcuts. Keep all keys and shortcuts outside this repository.
 
 The client requests opt-in and respects Do Not Track and Global Privacy Control. The footer allows withdrawal. A random tab ID groups views with a 30-minute inactivity timeout. Visible seconds are cumulative, with updates on clicks, every minute and on leaving a page. Download counts measure clicks. Game starts count completed Unity loads. Closing a tab abruptly, blockers and opting out may reduce reported activity.
 

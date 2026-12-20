@@ -1,11 +1,12 @@
 (() => {
-  const host = 'online-cv.kekchpekk.workers.dev';
-  const pages = location.hostname === 'kekchpek.github.io' && location.pathname.startsWith('/online-cv/');
+  const host = 'nselivanov.pages.dev';
+  const worker = 'online-cv.kekchpekk.workers.dev';
+  const github = location.hostname === 'kekchpek.github.io' && location.pathname.startsWith('/online-cv/');
   const test = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
     && new URLSearchParams(location.search).get('test_analytics') === '1';
-  if (!pages && location.hostname !== host && !test) return;
+  if (!github && location.hostname !== host && location.hostname !== worker && !test) return;
 
-  const endpoint = pages ? 'https://' + host + '/api/event' : '/api/event';
+  const endpoint = github ? 'https://' + host + '/api/event' : '/api/event';
   const consentKey = 'online-cv.analytics';
   const sessionKey = 'online-cv.session';
   const page = document.body.dataset.page;

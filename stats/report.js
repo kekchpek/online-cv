@@ -391,7 +391,7 @@ loadReport();
 const builder = byId('link-builder');
 const output = byId('share-url');
 function shareLink() {
-  const url = new URL('/', location.origin);
+  const url = new URL('https://nselivanov.pages.dev/');
   const source = byId('channel').value.trim().toLowerCase();
   const campaign = byId('campaign').value.trim().toLowerCase();
   const valid = s => /^[a-z][a-z0-9_-]{0,39}$/.test(s) && !/\d{7}/.test(s);

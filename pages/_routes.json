@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/*", "/games/smith-clicker/Build/Web.data.unityweb"],
+  "exclude": []
+}

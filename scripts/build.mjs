@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream } from 'node:fs';
-import { copyFile, mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
@@ -76,3 +76,15 @@ for (const directory of publicDirectories) {
 }
 
 console.log('Cloudflare static assets are ready in dist.');
+
+// Pages serves the same static files. The existing Worker streams the game
+// data from its own chunks and handles the private dashboard API.
+const pagesOutput = join(root, 'pages', 'dist');
+await rm(pagesOutput, { recursive: true, force: true });
+await cp(output, pagesOutput, {
+  recursive: true,
+  filter: path => path !== join(output, '_unity')
+});
+for (const name of ['_worker.js', '_routes.json']) {
+  await copyFile(join(root, 'pages', name), join(pagesOutput, name));
+}
