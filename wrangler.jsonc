@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "online-cv",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "node scripts/build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*", "/games/smith-clicker/Build/Web.data.unityweb"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "online-cv-stats",
+      "database_id": "b6a50e1b-788a-416a-be38-717520f044d4"
+    }
+  ],
+  "ratelimits": [
+    { "name": "INGEST", "namespace_id": "12870", "simple": { "limit": 120, "period": 60 } },
+    { "name": "SIGN_IN", "namespace_id": "12871", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "triggers": { "crons": ["17 2 * * *"] }
+}

@@ -1,10 +1,24 @@
 # Nikolai Selivanov · Unity portfolio
 
-[Portfolio](https://kekchpek.github.io/online-cv/) · [Experience](https://kekchpek.github.io/online-cv/experience/) · [Pet Projects](https://kekchpek.github.io/online-cv/projects/) · [Open source](https://kekchpek.github.io/online-cv/projects/#open-source) · [Play Smith Clicker](https://kekchpek.github.io/online-cv/games/smith-clicker/)
+[Portfolio](https://online-cv.kekchpekk.workers.dev/) · [Experience](https://online-cv.kekchpekk.workers.dev/experience/) · [Pet Projects](https://online-cv.kekchpekk.workers.dev/projects/) · [Open source](https://online-cv.kekchpekk.workers.dev/projects/#open-source) · [Play Smith Clicker](https://online-cv.kekchpekk.workers.dev/games/smith-clicker/)
 
-GitHub Pages publishes the root of `master`. Each page has its own `index.html`. The shared styles, scripts, artwork and downloadable CV live in `assets/`. Keep links relative so the site works under `/online-cv/`.
+Cloudflare Workers hosts the site and API. [GitHub Pages](https://kekchpek.github.io/online-cv/) still publishes the root of `master` for existing links, including the link in the PDF. Keep navigation and assets relative so both addresses work.
 
-To preview the site and game locally, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit [localhost](http://127.0.0.1:8000/).
+## Publishing
+
+Use Node.js 24 and run `npm ci`. Run `npm test` before publishing. The Worker build copies public assets into `dist/` and splits the large Unity data file into pieces below the Cloudflare file limit. The Worker streams the original bytes back under the original filename. Do not commit `dist/`.
+
+- For local development, run `npx wrangler d1 migrations apply DB --local` and `npm run dev`. Append `?test_analytics=1` to a local page to test data collection with the local database. Use an independent random `STATS_KEY` of at least 32 characters in the ignored `.dev.vars` file for a local dashboard.
+- For Cloudflare, sign in with `npx wrangler login --scopes account:read user:read workers_scripts:write d1:write` if needed. Apply any new migrations with `npx wrangler d1 migrations apply DB --remote`. Publish with `npm run deploy`.
+- Push to `master` separately to update the GitHub Pages copy. Add new event labels to `worker/labels.json` before publishing new buttons. If the Worker hostname changes, update the tracker, canonical and social links together.
+
+## Analytics
+
+The owner can sign in at [the private dashboard](https://online-cv.kekchpekk.workers.dev/stats/). The HTML shell is public. Reporting requires an authenticated session. To rotate the owner key, generate a fresh random 256-bit value in a password manager and use `npx wrangler secret put STATS_KEY`. Rotation invalidates existing sessions and login shortcuts. Keep all keys and shortcuts outside this repository.
+
+The client requests opt-in and respects Do Not Track and Global Privacy Control. The footer allows withdrawal. A random tab ID groups views with a 30-minute inactivity timeout. Visible seconds are cumulative, with updates on clicks, every minute and on leaving a page. Download counts measure clicks. Game starts count completed Unity loads. Closing a tab abruptly, blockers and opting out may reduce reported activity.
+
+The D1 database holds page and link labels, times, random IDs, country, device category, recognized referrer or campaign tags. It has no visitor IP, email, full URL or raw user-agent fields. The daily cleanup removes page views older than 90 days. Use non-personal source and campaign tags such as `?utm_source=linkedin&utm_campaign=unity_jobs`.
 
 ## Game statistics
 

@@ -6,31 +6,33 @@
   <meta name="theme-color" content="#090f19">
   <title>Experience — Nikolai Selivanov</title>
   <meta name="description" content="Eight years of software engineering, Unity team leadership, mobile game development and AI integration at Supono, Playrix, Finespace, Vention and CROC.">
-  <link rel="canonical" href="https://kekchpek.github.io/online-cv/experience/">
+  <link rel="canonical" href="https://online-cv.kekchpekk.workers.dev/experience/">
   <meta property="og:title" content="Experience — Nikolai Selivanov">
   <meta property="og:description" content="Eight years of software engineering, Unity team leadership, mobile game development and AI integration at Supono, Playrix, Finespace, Vention and CROC.">
-  <meta property="og:image" content="https://kekchpek.github.io/online-cv/assets/nikolai.webp">
+  <meta property="og:image" content="https://online-cv.kekchpekk.workers.dev/assets/nikolai.webp">
   <meta property="og:type" content="website">
   <link rel="icon" href="../assets/controller.svg">
   <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=3">
   <script defer src="../assets/site.js?v=2"></script>
+  <link rel="stylesheet" href="../assets/analytics.css">
+  <script defer src="../assets/analytics.js"></script>
 </head>
-<body id="top">
+<body data-page="Experience" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-row">
-      <a class="brand" href="../" aria-label="Nikolai Selivanov home">
+      <a class="brand" href="../" aria-label="Nikolai Selivanov home" data-event="Home">
         <img src="../assets/controller.svg" width="42" height="32" alt="">NS<span>.</span>
       </a>
       <nav id="navigation" aria-label="Main">
-        <a href="../">Home</a>
-        <a href="../experience/" aria-current="page">Experience</a>
-        <a href="../projects/">Pet Projects</a>
+        <a href="../" data-event="Home">Home</a>
+        <a href="../experience/" aria-current="page" data-event="Experience">Experience</a>
+        <a href="../projects/" data-event="Pet Projects">Pet Projects</a>
       </nav>
       <div class="header-actions">
-        <a class="btn primary" href="../assets/Nikolai-Selivanov-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>Download CV</a>
-        <a class="btn contact-button" href="mailto:kekchpekk@gmail.com" data-contact><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"></use></svg>Get in touch</a>
+        <a class="btn primary" href="../assets/Nikolai-Selivanov-CV.pdf" download data-event="Download CV"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>Download CV</a>
+        <a class="btn contact-button" href="mailto:kekchpekk@gmail.com" data-contact data-event="Open contact"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"></use></svg>Get in touch</a>
       </div>
       <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#x"></use></svg>
@@ -55,9 +57,9 @@
             <p class="date">Feb 2025 – Aug 2026</p>
             <h2>Playrix</h2>
             <h3>Senior C++ Developer</h3>
-            <p>On <a href="https://playrix.com/games/homescapes" target="_blank" rel="noopener">Homescapes</a>, I worked on the match-3 board in C++ and Lua. I added pieces like the Lightbulb and the Jester, implemented Smart Input and reworked how players use boosters.</p>
+            <p>On <a href="https://playrix.com/games/homescapes" target="_blank" rel="noopener" data-event="Homescapes">Homescapes</a>, I worked on the match-3 board in C++ and Lua. I added pieces like the Lightbulb and the Jester, implemented Smart Input and reworked how players use boosters.</p>
             <p>I designed a new rendering pipeline and implemented it with the team. We changed how the game orders objects, prepares meshes and textures, and draws shadows and UI. I also introduced Cursor to the team’s development workflow.</p>
-            <a class="work-link" href="https://playrix.com/games/homescapes" target="_blank" rel="noopener">
+            <a class="work-link" href="https://playrix.com/games/homescapes" target="_blank" rel="noopener" data-event="Homescapes">
               <span class="cover homescapes"><img src="../assets/homescapes.webp" alt="" width="960" height="422"></span>
               <span><strong>Homescapes</strong><small>playrix.com</small></span>
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg>
@@ -67,10 +69,10 @@
             <p class="date">Feb 2023 – Feb 2025</p>
             <h2>Finespace</h2>
             <h3>Lead Unity Developer</h3>
-            <p>I started <a href="https://mighty-match.com/" target="_blank" rel="noopener">Mighty Match</a> as the only developer and went on to build and lead a team of four programmers. I designed the Unity architecture and used my <a href="../projects/#unitymvvm">UnityMVVM</a> library to separate UI from game logic. I also built level and item editors and optimized memory use and rendering for over 1,000 different 3D items.</p>
+            <p>I started <a href="https://mighty-match.com/" target="_blank" rel="noopener" data-event="Mighty Match">Mighty Match</a> as the only developer and went on to build and lead a team of four programmers. I designed the Unity architecture and used my <a href="../projects/#unitymvvm" data-event="UnityMVVM">UnityMVVM</a> library to separate UI from game logic. I also built level and item editors and optimized memory use and rendering for over 1,000 different 3D items.</p>
             <p>We shipped on iOS and Android. I automated 20–30 daily builds with GitLab CI/CD and worked with designers and analysts to identify levels where players dropped out and test changes.</p>
-            <p>I also developed <a href="https://apps.apple.com/us/app/id6477303553" target="_blank" rel="noopener">Find the Differences</a> for Apple Vision Pro, using HLSL and Shader Graph to highlight interactive objects in 3D.</p>
-            <a class="work-link" href="https://mighty-match.com/" target="_blank" rel="noopener">
+            <p>I also developed <a href="https://apps.apple.com/us/app/id6477303553" target="_blank" rel="noopener" data-event="Find the Differences - App Store">Find the Differences</a> for Apple Vision Pro, using HLSL and Shader Graph to highlight interactive objects in 3D.</p>
+            <a class="work-link" href="https://mighty-match.com/" target="_blank" rel="noopener" data-event="Mighty Match">
               <span class="cover mighty-match"><img src="../assets/mighty-match.webp" alt="" width="1920" height="1067"><span class="mighty-logo" aria-hidden="true">Mighty<br><span>Match</span></span></span>
               <span><strong>Mighty Match</strong><small>mighty-match.com</small></span>
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg>
@@ -80,9 +82,9 @@
             <p class="date">Jun 2021 – Feb 2023</p>
             <h2>Vention <small>formerly iTechArt Group</small></h2>
             <h3>Senior Unity Developer</h3>
-            <p>On <a href="https://www.productmadness.com/games/cashman-casino/" target="_blank" rel="noopener">Cashman Casino</a>, I led development of Lucky Wheel and Weekly Games and raised automated test coverage from about 5% to 80%. I rewrote Collectables to separate the UI from its data model. Product Madness reports over a million monthly active players for the game.</p>
+            <p>On <a href="https://www.productmadness.com/games/cashman-casino/" target="_blank" rel="noopener" data-event="Cashman Casino">Cashman Casino</a>, I led development of Lucky Wheel and Weekly Games and raised automated test coverage from about 5% to 80%. I rewrote Collectables to separate the UI from its data model. Product Madness reports over a million monthly active players for the game.</p>
             <p>I led two developers and four artists on three prototypes for mobile, PC and VR.</p>
-            <a class="work-link" href="https://www.productmadness.com/games/cashman-casino/" target="_blank" rel="noopener">
+            <a class="work-link" href="https://www.productmadness.com/games/cashman-casino/" target="_blank" rel="noopener" data-event="Cashman Casino">
               <span class="cover cashman"><img src="../assets/cashman-product.webp" alt="" width="393" height="774"></span>
               <span><strong>Cashman Casino</strong><small>productmadness.com</small></span>
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg>
@@ -92,9 +94,9 @@
             <p class="date">Nov 2018 – May 2021</p>
             <h2>CROC</h2>
             <h3>Software Engineer</h3>
-            <p>My first commercial Unity work was in drone software. I built shaders and flight-planning algorithms for the <a href="https://www.sphengineering.com/flight-planning/ugcs" target="_blank" rel="noopener">UgCS</a> 3D map and developed a viewer that could display video and telemetry from eight sources at once.</p>
-            <p>I also wrote the open-source <a href="https://github.com/ugcs/ugcs-telemetry-viewer" target="_blank" rel="noopener">UgCS Telemetry Viewer</a>.</p>
-            <a class="work-link" href="https://www.sphengineering.com/flight-planning/ugcs" target="_blank" rel="noopener">
+            <p>My first commercial Unity work was in drone software. I built shaders and flight-planning algorithms for the <a href="https://www.sphengineering.com/flight-planning/ugcs" target="_blank" rel="noopener" data-event="UgCS">UgCS</a> 3D map and developed a viewer that could display video and telemetry from eight sources at once.</p>
+            <p>I also wrote the open-source <a href="https://github.com/ugcs/ugcs-telemetry-viewer" target="_blank" rel="noopener" data-event="UgCS Telemetry Viewer - GitHub">UgCS Telemetry Viewer</a>.</p>
+            <a class="work-link" href="https://www.sphengineering.com/flight-planning/ugcs" target="_blank" rel="noopener" data-event="UgCS">
               <span class="cover ugcs"><img src="../assets/ugcs.webp" alt="" width="600" height="325"></span>
               <span><strong>UgCS</strong><small>sphengineering.com</small></span>
               <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg>
@@ -120,8 +122,8 @@
   <footer>
     <div class="container footer-row">
       <span>© 2026 Nikolai Selivanov</span>
-      <a class="credit" href="https://github.com/kekchpek/online-cv" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#code-xml"></use></svg> Built with OpenAI Codex</a>
-      <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up"></use></svg></a>
+      <a class="credit" href="https://github.com/kekchpek/online-cv" target="_blank" rel="noopener" data-event="Online CV - GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#code-xml"></use></svg> Built with OpenAI Codex</a>
+      <a class="back-top" href="#top" data-event="Back to top">Back to top <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up"></use></svg></a>
     </div>
   </footer>
   <dialog id="contact" aria-labelledby="contact-title">
@@ -130,13 +132,13 @@
       <h2 id="contact-title">Get in touch</h2>
       <p>Interested in working together? Send me an email or find me on LinkedIn or Telegram.</p>
       <div class="email-row">
-        <a id="email" href="mailto:kekchpekk@gmail.com">kekchpekk@gmail.com</a>
-        <button id="copy-email" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg></button>
+        <a id="email" href="mailto:kekchpekk@gmail.com" data-event="Email">kekchpekk@gmail.com</a>
+        <button id="copy-email" data-event="Copy email" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg></button>
       </div>
       <span role="status" id="copy-status"></span>
       <div class="dialog-links">
-        <a class="btn secondary" href="https://www.linkedin.com/in/nikolai-selivanov-85a6861a9/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
-        <a class="btn secondary" href="https://t.me/kek_chpek" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#telegram"></use></svg>Telegram</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/nikolai-selivanov-85a6861a9/" target="_blank" rel="noopener" data-event="LinkedIn"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
+        <a class="btn secondary" href="https://t.me/kek_chpek" target="_blank" rel="noopener" data-event="Telegram"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#telegram"></use></svg>Telegram</a>
       </div>
     </div>
   </dialog>

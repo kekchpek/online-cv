@@ -49,7 +49,7 @@
         margin: 0;
       }
 
-      a, button {
+      header a, header button {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -64,7 +64,7 @@
       }
 
       a { justify-self: start; }
-      button { justify-self: end; }
+      header button { justify-self: end; }
       a:hover, button:hover { color: white; }
       :focus-visible { outline: 2px solid var(--accent); }
       svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -121,7 +121,7 @@
         background: #080e17;
         --game-width: min(100cqw, 100cqh * 16 / 9);
       }
-      .expanded button {
+      .expanded header button {
         z-index: 1;
         position: fixed;
         top: env(safe-area-inset-top);
@@ -131,28 +131,31 @@
         background: #080e17cc;
         border-radius: 0 0 12px;
       }
-      .expanded button span, .expanded a, .expanded h1, .expanded footer { display: none; }
+      .expanded header button span, .expanded a, .expanded h1, .expanded footer { display: none; }
 
       @media (orientation: portrait) {
         .rotate { display: block; color: var(--accent); margin: 0 0 8px; }
       }
       @media (max-width: 480px) {
-        button { width: 44px; justify-content: end; }
-        button span { display: none; }
+        header button { width: 44px; justify-content: end; }
+        header button span { display: none; }
       }
       @media (max-height: 520px) {
-        footer { display: none; }
+        footer { padding: 0; }
+        footer span { display: none; }
       }
     </style>
+    <link rel="stylesheet" href="../../assets/analytics.css">
+    <script defer src="../../assets/analytics.js"></script>
   </head>
-  <body>
+  <body data-page="Smith Clicker">
     <header>
-      <a href="../../projects/#smith-clicker">
+      <a href="../../projects/#smith-clicker" data-event="Pet Projects">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
         Pet Projects
       </a>
       <h1>Smith Clicker</h1>
-      <button type="button" aria-label="Fullscreen">
+      <button type="button" aria-label="Fullscreen" data-event="Fullscreen">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
         <span>Fullscreen</span>
       </button>
@@ -166,17 +169,18 @@
     </main>
     <footer id="controls">
       <span class="rotate">Turn your phone sideways for a larger view.</span>
-      Hold the anvil or the spacebar to strike. Release and repeat to forge a blade.
+      <span>Hold the anvil or the spacebar to strike. Release and repeat to forge a blade.</span>
     </footer>
     <script src="Build/Web.loader.js"></script>
     <script>
       const canvas = document.querySelector("canvas");
       const loading = document.querySelector("#loading");
-      const fullscreen = document.querySelector("button");
+      const fullscreen = document.querySelector("header button");
 
       function setExpanded(expanded) {
         document.body.classList.toggle("expanded", expanded);
         fullscreen.setAttribute("aria-label", expanded ? "Exit fullscreen" : "Fullscreen");
+        fullscreen.dataset.event = fullscreen.getAttribute("aria-label");
         fullscreen.querySelector("path").setAttribute("d", expanded
           ? "M9 3v6H3m12-6v6h6m0 6h-6v6m-6 0v-6H3"
           : "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6");
@@ -211,11 +215,13 @@
             matchWebGLToCanvasSize: false
           }, value => { progress.value = value; });
           loading.hidden = true;
+          window.dispatchEvent(new Event("smith-ready"));
           canvas.focus();
         } catch (error) {
           console.error(error);
           const retry = document.createElement("a");
           retry.href = "./";
+          retry.dataset.event = "Retry Smith Clicker";
           retry.textContent = "Retry";
           loading.replaceChildren("Couldn’t load the game. Check that WebGL 2 is enabled in your browser.",
             document.createElement("br"), retry);

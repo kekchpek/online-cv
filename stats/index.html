@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#090f19">
+  <title>Аналитика портфолио</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./report.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-row">
+      <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Online CV</span>
+      <button id="logout" class="button secondary" type="button" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="sign-in" class="panel access" aria-labelledby="access-title" hidden>
+      <h1 id="access-title">Аналитика портфолио</h1>
+      <p>Введите ключ доступа, чтобы открыть отчёт.</p>
+      <form id="login">
+        <label for="key">Ключ доступа</label>
+        <input id="key" name="key" type="password" autocomplete="current-password" required>
+        <button id="login-button" class="button primary" type="submit">Войти</button>
+        <p id="login-error" class="error" role="status"></p>
+      </form>
+    </section>
+
+    <div id="feedback" class="feedback" hidden>
+      <p id="status" role="status"></p>
+      <button id="retry" class="button secondary" type="button" hidden>Повторить</button>
+    </div>
+
+    <section id="report" aria-labelledby="report-title" hidden>
+      <header class="intro">
+        <div>
+          <h1 id="report-title">Аналитика портфолио</h1>
+          <p>Посещения, чтение страниц и переходы по ссылкам</p>
+        </div>
+        <div class="period-control">
+          <div class="periods" aria-label="Период отчёта" role="group">
+            <button type="button" data-days="1" aria-pressed="false">Сегодня</button>
+            <button type="button" data-days="7" aria-pressed="true">7 дней</button>
+            <button type="button" data-days="30" aria-pressed="false">30 дней</button>
+            <button type="button" data-days="90" aria-pressed="false">90 дней</button>
+          </div>
+          <p class="range" id="range"></p>
+        </div>
+      </header>
+
+      <p id="report-state" class="report-state" role="status"></p>
+
+      <div id="report-data">
+        <dl class="kpis">
+          <div class="kpi"><dt>Визиты</dt><dd id="visits">—</dd></div>
+          <div class="kpi"><dt>Просмотры</dt><dd id="views">—</dd></div>
+          <div class="kpi"><dt>Активное время</dt><dd id="seconds">—</dd></div>
+          <div class="kpi"><dt>Клики по CV</dt><dd id="downloads">—</dd></div>
+          <div class="kpi"><dt>Все клики</dt><dd id="clicks">—</dd></div>
+          <div class="kpi"><dt>Запуски игры</dt><dd id="plays">—</dd></div>
+        </dl>
+
+        <section class="panel activity" aria-labelledby="activity-title">
+          <header class="section-top">
+            <h2 id="activity-title">Активность по дням</h2>
+            <ul id="legend" class="legend" hidden>
+              <li><span class="dot visits-color"></span>Визиты</li>
+              <li><span class="dot views-color"></span>Просмотры</li>
+            </ul>
+          </header>
+          <p id="chart-empty" class="empty" hidden>За этот период пока нет активности.</p>
+          <div id="chart-wrap" hidden>
+            <canvas id="chart" role="img" aria-label="Визиты и просмотры по дням. Значения доступны в таблице ниже."></canvas>
+            <details class="day-details">
+              <summary>Таблица по дням</summary>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Дата (UTC)</th><th scope="col">Визиты</th><th scope="col">Просмотры</th></tr></thead>
+                  <tbody id="daily-rows"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <div class="rank-grid">
+          <section class="panel rank wide" aria-labelledby="pages-title">
+            <h2 id="pages-title">Страницы</h2>
+            <p class="rank-note">Просмотры и среднее время на просмотр</p>
+            <ol id="pages" class="ranking"></ol>
+          </section>
+          <section class="panel rank wide" aria-labelledby="links-title">
+            <h2 id="links-title">Ссылки и кнопки</h2>
+            <p class="rank-note">Количество кликов</p>
+            <ol id="links" class="ranking"></ol>
+          </section>
+          <section class="panel rank" aria-labelledby="sources-title">
+            <h2 id="sources-title">Источники</h2>
+            <ol id="sources" class="ranking"></ol>
+          </section>
+          <section class="panel rank" aria-labelledby="countries-title">
+            <h2 id="countries-title">Страны</h2>
+            <ol id="countries" class="ranking"></ol>
+          </section>
+          <section class="panel rank" aria-labelledby="devices-title">
+            <h2 id="devices-title">Устройства</h2>
+            <ol id="devices" class="ranking"></ol>
+          </section>
+          <section class="panel rank" aria-labelledby="campaigns-title">
+            <h2 id="campaigns-title">Кампании</h2>
+            <ol id="campaigns" class="ranking"></ol>
+          </section>
+        </div>
+
+        <details class="panel campaign-tool">
+          <summary>Создать ссылку для отслеживания источника</summary>
+          <p>Если переходы из приложения или письма отображаются как прямые, добавьте метку. Используйте общие названия без имён и контактов.</p>
+          <form id="link-builder">
+            <label>Источник<input id="channel" value="linkedin" required maxlength="40" autocapitalize="off" spellcheck="false"></label>
+            <label>Кампания (необязательно)<input id="campaign" placeholder="unity_jobs" maxlength="40" autocapitalize="off" spellcheck="false"></label>
+            <button type="submit" class="button primary">Скопировать ссылку</button>
+          </form>
+          <output id="share-url" for="channel campaign"></output>
+        </details>
+        <section class="panel recent" aria-labelledby="recent-title">
+          <header class="section-top">
+            <h2 id="recent-title">Последние визиты</h2>
+            <p class="rank-note">Время начала по UTC</p>
+          </header>
+          <p id="recent-empty" class="empty" hidden>За этот период визитов пока нет.</p>
+          <ul id="recent" class="visit-list"></ul>
+        </section>
+      </div>
+
+      <footer class="method">
+        <h2>Как считаются данные</h2>
+        <p>В отчёт попадают только визиты с согласия посетителей. Активное время считается в секундах, пока страница открыта в видимой вкладке. Один визит объединяет просмотры во вкладке до 30 минут бездействия. Клик по CV означает нажатие кнопки скачивания. Запуск игры засчитывается после загрузки Smith Clicker. Имена посетителей не собираются. Страна указана приблизительно. Выбранный период включает текущий день по UTC.</p>
+      </footer>
+    </section>
+
+    <noscript><p class="feedback">Для просмотра отчёта нужен JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

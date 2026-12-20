@@ -6,31 +6,33 @@
   <meta name="theme-color" content="#090f19">
   <title>Pet Projects — Nikolai Selivanov</title>
   <meta name="description" content="Unlucky Mummy on Steam, a playable Smith Clicker prototype, Lithuanian game jam entries and UnityMVVM by Nikolai Selivanov.">
-  <link rel="canonical" href="https://kekchpek.github.io/online-cv/projects/">
+  <link rel="canonical" href="https://online-cv.kekchpekk.workers.dev/projects/">
   <meta property="og:title" content="Pet Projects — Nikolai Selivanov">
   <meta property="og:description" content="Unlucky Mummy on Steam, a playable Smith Clicker prototype, Lithuanian game jam entries and UnityMVVM by Nikolai Selivanov.">
-  <meta property="og:image" content="https://kekchpek.github.io/online-cv/assets/unlucky-mummy.jpg">
+  <meta property="og:image" content="https://online-cv.kekchpekk.workers.dev/assets/unlucky-mummy.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="../assets/controller.svg">
   <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=3">
   <script defer src="../assets/site.js?v=2"></script>
+  <link rel="stylesheet" href="../assets/analytics.css">
+  <script defer src="../assets/analytics.js"></script>
 </head>
-<body id="top">
+<body data-page="Pet Projects" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-row">
-      <a class="brand" href="../" aria-label="Nikolai Selivanov home">
+      <a class="brand" href="../" aria-label="Nikolai Selivanov home" data-event="Home">
         <img src="../assets/controller.svg" width="42" height="32" alt="">NS<span>.</span>
       </a>
       <nav id="navigation" aria-label="Main">
-        <a href="../">Home</a>
-        <a href="../experience/">Experience</a>
-        <a href="../projects/" aria-current="page">Pet Projects</a>
+        <a href="../" data-event="Home">Home</a>
+        <a href="../experience/" data-event="Experience">Experience</a>
+        <a href="../projects/" aria-current="page" data-event="Pet Projects">Pet Projects</a>
       </nav>
       <div class="header-actions">
-        <a class="btn primary" href="../assets/Nikolai-Selivanov-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>Download CV</a>
-        <a class="btn contact-button" href="mailto:kekchpekk@gmail.com" data-contact><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"></use></svg>Get in touch</a>
+        <a class="btn primary" href="../assets/Nikolai-Selivanov-CV.pdf" download data-event="Download CV"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#download"></use></svg>Download CV</a>
+        <a class="btn contact-button" href="mailto:kekchpekk@gmail.com" data-contact data-event="Open contact"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"></use></svg>Get in touch</a>
       </div>
       <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
         <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#x"></use></svg>
@@ -42,31 +44,31 @@
       <div class="page-heading">
         <h1>Pet Projects<span>.</span></h1>
         <nav class="categories" aria-label="Project categories">
-          <a href="#unlucky-mummy">Steam release</a>
-          <a href="#smith-clicker">Prototype</a>
-          <a href="#jams">Game jams</a>
-          <a href="#open-source">Open source</a>
+          <a href="#unlucky-mummy" data-event="Unlucky Mummy">Steam release</a>
+          <a href="#smith-clicker" data-event="Smith Clicker">Prototype</a>
+          <a href="#jams" data-event="Game jams">Game jams</a>
+          <a href="#open-source" data-event="Open source">Open source</a>
         </nav>
       </div>
       <article id="unlucky-mummy" class="release">
-        <a class="cover" href="https://store.steampowered.com/app/4396620/Unlucky_Mummy/" target="_blank" rel="noopener" aria-label="Unlucky Mummy – Steam"><img src="../assets/unlucky-mummy.jpg" alt="" width="616" height="353"></a>
+        <a class="cover" href="https://store.steampowered.com/app/4396620/Unlucky_Mummy/" target="_blank" rel="noopener" aria-label="Unlucky Mummy – Steam" data-event="Unlucky Mummy - Steam"><img src="../assets/unlucky-mummy.jpg" alt="" width="616" height="353"></a>
         <div class="release-info">
           <p class="kicker"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#steam"></use></svg> Released on Steam · <time datetime="2026-06-02">June 2, 2026</time></p>
           <h2>Unlucky Mummy</h2>
           <p class="byline">Sole programmer · Karaclan</p>
           <p>A cursed sarcophagus, twelve relics and a long shot at resurrection. I built the gameplay, progression and UI for this incremental game and worked with the team on game design.</p>
-          <a class="reviews" href="https://store.steampowered.com/app/4396620/Unlucky_Mummy/#app_reviews_hash" target="_blank" rel="noopener">
+          <a class="reviews" href="https://store.steampowered.com/app/4396620/Unlucky_Mummy/#app_reviews_hash" target="_blank" rel="noopener" data-event="Unlucky Mummy - Steam reviews">
             <strong>Very Positive</strong> <span>376 reviews · 85% positive</span> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg>
           </a>
           <small>As of December 2026</small>
           <div class="stores">
-            <a class="store primary" href="https://store.steampowered.com/app/4396620/Unlucky_Mummy/" target="_blank" rel="noopener" aria-label="Unlucky Mummy – Steam"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#steam"></use></svg>Steam</a>
-            <a class="store" href="https://karaclan.itch.io/unlucky-mummy" target="_blank" rel="noopener" aria-label="Unlucky Mummy – itch.io"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#itch"></use></svg>itch.io</a>
+            <a class="store primary" href="https://store.steampowered.com/app/4396620/Unlucky_Mummy/" target="_blank" rel="noopener" aria-label="Unlucky Mummy – Steam" data-event="Unlucky Mummy - Steam"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#steam"></use></svg>Steam</a>
+            <a class="store" href="https://karaclan.itch.io/unlucky-mummy" target="_blank" rel="noopener" aria-label="Unlucky Mummy – itch.io" data-event="Unlucky Mummy - itch.io"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#itch"></use></svg>itch.io</a>
           </div>
         </div>
       </article>
       <article id="smith-clicker" class="prototype">
-        <a class="preview" href="../games/smith-clicker/" aria-label="Play Smith Clicker">
+        <a class="preview" href="../games/smith-clicker/" aria-label="Play Smith Clicker" data-event="Play Smith Clicker">
           <img src="../assets/smith-clicker.webp" alt="" width="1280" height="720">
           <span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"></use></svg></span>
         </a>
@@ -75,7 +77,7 @@
           <h2>Smith Clicker</h2>
           <p>Forge blades, sell them and upgrade your tools. I use Codex to try out different hammer timings and tune the pace of upgrades as I play.</p>
           <div class="stores">
-            <a class="store" href="../games/smith-clicker/"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"></use></svg> Play in browser</a>
+            <a class="store" href="../games/smith-clicker/" data-event="Play Smith Clicker"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#play"></use></svg> Play in browser</a>
             <span class="language">Russian UI · 53 MB</span>
           </div>
         </div>
@@ -84,26 +86,26 @@
         <h2 id="heading-jams"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trophy"></use></svg> Game jams</h2>
         <div class="jams">
           <article class="jam" id="totally-normal">
-            <a class="cover totally-normal" href="https://globalgamejam.org/games/2026/totally-normal-dating-simulator-9" aria-label="Totally Normal Dating Simulator – Global Game Jam" target="_blank" rel="noopener"><img src="../assets/dating.webp" alt="" width="720" height="400"></a>
+            <a class="cover totally-normal" href="https://globalgamejam.org/games/2026/totally-normal-dating-simulator-9" aria-label="Totally Normal Dating Simulator – Global Game Jam" target="_blank" rel="noopener" data-event="Dating Simulator - Global Game Jam"><img src="../assets/dating.webp" alt="" width="720" height="400"></a>
             <div>
               <div class="jam-year">LT Game Jam 2026 <span class="award"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trophy"></use></svg> 1st place in Lithuania</span></div>
               <h3>Totally Normal Dating Simulator</h3>
               <p>A horror dating sim with ten questions and three red flags.</p>
               <div class="jam-links">
-                <a href="https://globalgamejam.org/games/2026/totally-normal-dating-simulator-9" target="_blank" rel="noopener" aria-label="Totally Normal Dating Simulator – Global Game Jam">Global Game Jam <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a>
-                <a href="https://github.com/kekchpek/global-game-jam-2026" target="_blank" rel="noopener" aria-label="Totally Normal Dating Simulator – GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
+                <a href="https://globalgamejam.org/games/2026/totally-normal-dating-simulator-9" target="_blank" rel="noopener" aria-label="Totally Normal Dating Simulator – Global Game Jam" data-event="Dating Simulator - Global Game Jam">Global Game Jam <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a>
+                <a href="https://github.com/kekchpek/global-game-jam-2026" target="_blank" rel="noopener" aria-label="Totally Normal Dating Simulator – GitHub" data-event="Dating Simulator - GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
               </div>
             </div>
           </article>
           <article class="jam" id="town-blues">
-            <a class="cover town-blues" href="https://globalgamejam.org/games/2024/townblues-6" aria-label="Town &amp; Blues – Global Game Jam" target="_blank" rel="noopener"><img src="../assets/town.webp" alt="" width="720" height="400"><img class="town-mark" src="../assets/town-logo.webp" alt=""></a>
+            <a class="cover town-blues" href="https://globalgamejam.org/games/2024/townblues-6" aria-label="Town &amp; Blues – Global Game Jam" target="_blank" rel="noopener" data-event="Town &amp; Blues - Global Game Jam"><img src="../assets/town.webp" alt="" width="720" height="400"><img class="town-mark" src="../assets/town-logo.webp" alt=""></a>
             <div>
               <div class="jam-year">LT Game Jam 2024</div>
               <h3>Town &amp; Blues</h3>
               <p>A roguelite where you combine emojis to make a gloomy town laugh.</p>
               <div class="jam-links">
-                <a href="https://globalgamejam.org/games/2024/townblues-6" target="_blank" rel="noopener" aria-label="Town &amp; Blues – Global Game Jam">Global Game Jam <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a>
-                <a href="https://github.com/kekchpek/LaughGame" target="_blank" rel="noopener" aria-label="Town &amp; Blues – GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
+                <a href="https://globalgamejam.org/games/2024/townblues-6" target="_blank" rel="noopener" aria-label="Town &amp; Blues – Global Game Jam" data-event="Town &amp; Blues - Global Game Jam">Global Game Jam <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a>
+                <a href="https://github.com/kekchpek/LaughGame" target="_blank" rel="noopener" aria-label="Town &amp; Blues – GitHub" data-event="Town &amp; Blues - GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
               </div>
             </div>
           </article>
@@ -112,49 +114,49 @@
       <section class="project-group" id="open-source" aria-labelledby="heading-code">
         <div class="heading-row">
           <h2 id="heading-code"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#code-xml"></use></svg> Open source</h2>
-          <a class="more" href="https://github.com/kekchpek" target="_blank" rel="noopener">GitHub profile <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a>
+          <a class="more" href="https://github.com/kekchpek" target="_blank" rel="noopener" data-event="GitHub">GitHub profile <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a>
         </div>
         <div class="libraries">
           <article class="library" id="unitymvvm">
             <div class="library-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#layers-3"></use></svg></div>
             <div>
-              <h3><a href="https://github.com/kekchpek/UnityMVVM" target="_blank" rel="noopener">UnityMVVM <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></h3>
+              <h3><a href="https://github.com/kekchpek/UnityMVVM" target="_blank" rel="noopener" data-event="UnityMVVM - GitHub">UnityMVVM <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></h3>
               <p>A Unity framework that connects views to C# view models using reactive bindings and dependency injection.</p>
               <div class="stores">
-                <a class="store" href="https://github.com/kekchpek/UnityMVVM" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
-                <a class="store" href="https://www.nuget.org/packages/UnityMVVM" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#nuget"></use></svg> NuGet</a>
+                <a class="store" href="https://github.com/kekchpek/UnityMVVM" target="_blank" rel="noopener" data-event="UnityMVVM - GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
+                <a class="store" href="https://www.nuget.org/packages/UnityMVVM" target="_blank" rel="noopener" data-event="UnityMVVM - NuGet"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#nuget"></use></svg> NuGet</a>
               </div>
             </div>
           </article>
           <article class="library" id="dragondata">
             <div class="library-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#database"></use></svg></div>
             <div>
-              <h3><a href="https://github.com/kekchpek/DragonData" target="_blank" rel="noopener">DragonData <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></h3>
+              <h3><a href="https://github.com/kekchpek/DragonData" target="_blank" rel="noopener" data-event="DragonData - GitHub">DragonData <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></h3>
               <p>A Unity package for storing and observing typed game data, with a skill for coding agents.</p>
               <div class="stores">
-                <a class="store" href="https://github.com/kekchpek/DragonData" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
-                <a class="store" href="https://openupm.com/packages/com.kekchpek.dragon-data/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external-link"></use></svg> OpenUPM</a>
+                <a class="store" href="https://github.com/kekchpek/DragonData" target="_blank" rel="noopener" data-event="DragonData - GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
+                <a class="store" href="https://openupm.com/packages/com.kekchpek.dragon-data/" target="_blank" rel="noopener" data-event="DragonData - OpenUPM"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external-link"></use></svg> OpenUPM</a>
               </div>
             </div>
           </article>
           <article class="library" id="asyncreactawait">
             <div class="library-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#git-branch"></use></svg></div>
             <div>
-              <h3><a href="https://github.com/kekchpek/AsyncReactAwait" target="_blank" rel="noopener">AsyncReactAwait <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></h3>
+              <h3><a href="https://github.com/kekchpek/AsyncReactAwait" target="_blank" rel="noopener" data-event="AsyncReactAwait - GitHub">AsyncReactAwait <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></h3>
               <p>C# utilities for observing changes in game data and handling asynchronous updates.</p>
               <div class="stores">
-                <a class="store" href="https://github.com/kekchpek/AsyncReactAwait" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
-                <a class="store" href="https://www.nuget.org/packages/AsyncReactAwait" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#nuget"></use></svg> NuGet</a>
+                <a class="store" href="https://github.com/kekchpek/AsyncReactAwait" target="_blank" rel="noopener" data-event="AsyncReactAwait - GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
+                <a class="store" href="https://www.nuget.org/packages/AsyncReactAwait" target="_blank" rel="noopener" data-event="AsyncReactAwait - NuGet"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#nuget"></use></svg> NuGet</a>
               </div>
             </div>
           </article>
           <article class="library" id="watersurface">
             <div class="library-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#waves"></use></svg></div>
             <div>
-              <h3><a href="https://github.com/kekchpek/WaterSurface" target="_blank" rel="noopener">WaterSurface <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></h3>
+              <h3><a href="https://github.com/kekchpek/WaterSurface" target="_blank" rel="noopener" data-event="WaterSurface - GitHub">WaterSurface <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></h3>
               <p>A Unity experiment in water surface physics, with the project and simulation code.</p>
               <div class="stores">
-                <a class="store" href="https://github.com/kekchpek/WaterSurface" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
+                <a class="store" href="https://github.com/kekchpek/WaterSurface" target="_blank" rel="noopener" data-event="WaterSurface - GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"></use></svg> GitHub</a>
               </div>
             </div>
           </article>
@@ -165,8 +167,8 @@
   <footer>
     <div class="container footer-row">
       <span>© 2026 Nikolai Selivanov</span>
-      <a class="credit" href="https://github.com/kekchpek/online-cv" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#code-xml"></use></svg> Built with OpenAI Codex</a>
-      <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up"></use></svg></a>
+      <a class="credit" href="https://github.com/kekchpek/online-cv" target="_blank" rel="noopener" data-event="Online CV - GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#code-xml"></use></svg> Built with OpenAI Codex</a>
+      <a class="back-top" href="#top" data-event="Back to top">Back to top <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up"></use></svg></a>
     </div>
   </footer>
   <dialog id="contact" aria-labelledby="contact-title">
@@ -175,13 +177,13 @@
       <h2 id="contact-title">Get in touch</h2>
       <p>Interested in working together? Send me an email or find me on LinkedIn or Telegram.</p>
       <div class="email-row">
-        <a id="email" href="mailto:kekchpekk@gmail.com">kekchpekk@gmail.com</a>
-        <button id="copy-email" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg></button>
+        <a id="email" href="mailto:kekchpekk@gmail.com" data-event="Email">kekchpekk@gmail.com</a>
+        <button id="copy-email" data-event="Copy email" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg></button>
       </div>
       <span role="status" id="copy-status"></span>
       <div class="dialog-links">
-        <a class="btn secondary" href="https://www.linkedin.com/in/nikolai-selivanov-85a6861a9/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
-        <a class="btn secondary" href="https://t.me/kek_chpek" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#telegram"></use></svg>Telegram</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/nikolai-selivanov-85a6861a9/" target="_blank" rel="noopener" data-event="LinkedIn"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
+        <a class="btn secondary" href="https://t.me/kek_chpek" target="_blank" rel="noopener" data-event="Telegram"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#telegram"></use></svg>Telegram</a>
       </div>
     </div>
   </dialog>
