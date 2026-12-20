@@ -364,6 +364,19 @@ a.metric:hover strong { text-decoration: underline; text-underline-offset: 4px; 
 .library p { margin-block: 10px 19px; font-size: 15px; }
 .library h3 { font-size: 23px; }
 .library h3 .icon { color: var(--muted); }
+#unitymvvm .stores { container-type: inline-size; }
+@container (max-width: 390px) {
+  #unitymvvm .store { padding-inline: 7px; font-size: 13px; gap: 5px; }
+  #unitymvvm .store .icon { width: 15px; }
+  #unitymvvm .repo-stars { padding-left: 5px; gap: 3px; }
+}
+@container (max-width: 325px) {
+  #unitymvvm .store:not(:first-child) .icon { display: none; }
+}
+@container (max-width: 290px) {
+  #unitymvvm .store { flex: 1; }
+  #unitymvvm .store:first-child { flex-basis: 100%; }
+}
 
 /* Shared contact and footer */
 footer { border-top: 1px solid var(--line); }
