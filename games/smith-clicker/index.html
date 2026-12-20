@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#080e17">
+    <meta name="description" content="Play Smith Clicker, a blacksmithing game by Nikolai Selivanov. Forge blades, run a shop and upgrade your tools.">
+    <link rel="icon" href="../../assets/controller.svg">
+    <title>Play Smith Clicker — Nikolai Selivanov</title>
+    <style>
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("../../assets/fonts/space-grotesk.woff2") format("woff2");
+        font-weight: 300 700;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+        background: #080e17;
+        color: #fff;
+        font: 16px/1.5 "Space Grotesk", system-ui, sans-serif;
+        --accent: #5ff4c5;
+      }
+
+      body {
+        box-sizing: border-box;
+        margin: 0;
+        padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right))
+                 env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left));
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        height: 100vh;
+        height: 100dvh;
+      }
+
+      header {
+        width: min(100%, 1440px);
+        margin: auto;
+        min-height: clamp(44px, 8vh, 80px);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+
+      h1 {
+        font-size: clamp(1rem, 3vw, 1.35rem);
+        letter-spacing: -.03em;
+        margin: 0;
+      }
+
+      a, button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        font: 600 14px "Space Grotesk", system-ui, sans-serif;
+        color: var(--accent);
+        text-decoration: none;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      a { justify-self: start; }
+      button { justify-self: end; }
+      a:hover, button:hover { color: white; }
+      :focus-visible { outline: 2px solid var(--accent); }
+      svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+      main {
+        position: relative;
+        display: grid;
+        place-items: center;
+        container-type: size;
+        --game-width: min(100cqw, 100cqh * 16 / 9, 1440px);
+      }
+
+      canvas {
+        display: block;
+        width: var(--game-width);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        outline: none;
+        touch-action: none;
+      }
+
+      #loading {
+        position: absolute;
+        box-sizing: border-box;
+        width: var(--game-width);
+        aspect-ratio: 16 / 9;
+        align-content: center;
+        font-weight: 600;
+        text-align: center;
+        padding: 12px;
+        background: linear-gradient(#080e17ba, #080e17ed),
+                    url("../../assets/smith-clicker.webp") center / cover;
+      }
+
+      progress {
+        display: block;
+        margin: 12px auto;
+        width: min(64vw, 300px);
+        height: 6px;
+        accent-color: var(--accent);
+      }
+
+      footer {
+        color: #c1ccda;
+        font-size: 14px;
+        text-align: center;
+        padding: 16px 0;
+      }
+
+      .rotate { display: none; }
+      .expanded main {
+        position: fixed;
+        inset: 0;
+        background: #080e17;
+        --game-width: min(100cqw, 100cqh * 16 / 9);
+      }
+      .expanded button {
+        z-index: 1;
+        position: fixed;
+        top: env(safe-area-inset-top);
+        left: env(safe-area-inset-left);
+        justify-content: center;
+        width: 44px;
+        background: #080e17cc;
+        border-radius: 0 0 12px;
+      }
+      .expanded button span, .expanded a, .expanded h1, .expanded footer { display: none; }
+
+      @media (orientation: portrait) {
+        .rotate { display: block; color: var(--accent); margin: 0 0 8px; }
+      }
+      @media (max-width: 480px) {
+        button { width: 44px; justify-content: end; }
+        button span { display: none; }
+      }
+      @media (max-height: 520px) {
+        footer { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../../projects/#smith-clicker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        Projects
+      </a>
+      <h1>Smith Clicker</h1>
+      <button type="button" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        <span>Fullscreen</span>
+      </button>
+    </header>
+    <main>
+      <canvas id="unity-canvas" width="1440" height="810" tabindex="0"
+              aria-label="Smith Clicker game in Russian" aria-describedby="controls"></canvas>
+      <div id="loading" role="status">
+        <noscript>Enable JavaScript to play Smith Clicker.</noscript>
+      </div>
+    </main>
+    <footer id="controls">
+      <span class="rotate">Turn your phone sideways for a larger view.</span>
+      Hold the anvil or the spacebar to strike. Release and repeat to forge a blade.
+    </footer>
+    <script src="Build/Web.loader.js"></script>
+    <script>
+      const canvas = document.querySelector("canvas");
+      const loading = document.querySelector("#loading");
+      const fullscreen = document.querySelector("button");
+
+      function setExpanded(expanded) {
+        document.body.classList.toggle("expanded", expanded);
+        fullscreen.setAttribute("aria-label", expanded ? "Exit fullscreen" : "Fullscreen");
+        fullscreen.querySelector("path").setAttribute("d", expanded
+          ? "M9 3v6H3m12-6v6h6m0 6h-6v6m-6 0v-6H3"
+          : "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6");
+        canvas.focus();
+      }
+
+      fullscreen.addEventListener("click", async () => {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else if (document.body.classList.contains("expanded")) {
+          setExpanded(false);
+        } else if (document.fullscreenEnabled) {
+          await document.documentElement.requestFullscreen().catch(() => setExpanded(true));
+        } else {
+          setExpanded(true);
+        }
+      });
+      document.addEventListener("fullscreenchange", () => setExpanded(Boolean(document.fullscreenElement)));
+
+      async function startGame() {
+        const progress = document.createElement("progress");
+        progress.setAttribute("aria-label", "Download progress");
+        loading.replaceChildren("Loading Smith Clicker…", progress);
+        try {
+          await createUnityInstance(canvas, {
+            dataUrl: "Build/Web.data.unityweb",
+            frameworkUrl: "Build/Web.framework.js.unityweb",
+            codeUrl: "Build/Web.wasm.unityweb",
+            companyName: "Smith Clicker",
+            productName: "Smith Clicker",
+            productVersion: "0.13.1",
+            matchWebGLToCanvasSize: false
+          }, value => { progress.value = value; });
+          loading.hidden = true;
+          canvas.focus();
+        } catch (error) {
+          console.error(error);
+          const retry = document.createElement("a");
+          retry.href = "./";
+          retry.textContent = "Retry";
+          loading.replaceChildren("Couldn’t load the game. Check that WebGL 2 is enabled in your browser.",
+            document.createElement("br"), retry);
+        }
+      }
+
+      startGame();
+    </script>
+  </body>
+</html>
