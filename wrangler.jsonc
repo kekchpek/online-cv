@@ -10,7 +10,16 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*", "/games/smith-clicker/Build/Web.data.unityweb"]
+    "run_worker_first": [
+      "/api/*",
+      "/", "/index.html",
+      "/experience", "/experience/", "/experience/index.html",
+      "/projects", "/projects/", "/projects/index.html",
+      "/open-source", "/open-source/", "/open-source/index.html",
+      "/games/smith-clicker", "/games/smith-clicker/", "/games/smith-clicker/index.html",
+      "/assets/Nikolai-Selivanov-CV.pdf",
+      "/games/smith-clicker/Build/Web.data.unityweb"
+    ]
   },
   "d1_databases": [
     {

@@ -3,5 +3,10 @@
   "name": "nselivanov",
   "compatibility_date": "2026-05-01",
   "pages_build_output_dir": "./dist",
-  "services": [{ "binding": "PORTFOLIO", "service": "online-cv" }]
+  "services": [{ "binding": "PORTFOLIO", "service": "online-cv" }],
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "online-cv-stats",
+    "database_id": "b6a50e1b-788a-416a-be38-717520f044d4"
+  }]
 }

@@ -1,5 +1,14 @@
 {
   "version": 1,
-  "include": ["/api/*", "/games/smith-clicker/Build/Web.data.unityweb"],
+  "include": [
+    "/api/*",
+    "/", "/index.html",
+    "/experience", "/experience/", "/experience/index.html",
+    "/projects", "/projects/", "/projects/index.html",
+    "/open-source", "/open-source/", "/open-source/index.html",
+    "/games/smith-clicker", "/games/smith-clicker/", "/games/smith-clicker/index.html",
+    "/assets/Nikolai-Selivanov-CV.pdf",
+    "/games/smith-clicker/Build/Web.data.unityweb"
+  ],
   "exclude": []
 }

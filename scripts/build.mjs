@@ -77,14 +77,18 @@ for (const directory of publicDirectories) {
 
 console.log('Cloudflare static assets are ready in dist.');
 
-// Pages serves the same static files. The existing Worker streams the game
-// data from its own chunks and handles the private dashboard API.
+// Pages counts its own assets. The existing Worker streams the game data,
+// counts those requests, and handles the private dashboard API.
 const pagesOutput = join(root, 'pages', 'dist');
 await rm(pagesOutput, { recursive: true, force: true });
 await cp(output, pagesOutput, {
   recursive: true,
   filter: path => path !== join(output, '_unity')
 });
-for (const name of ['_worker.js', '_routes.json']) {
-  await copyFile(join(root, 'pages', name), join(pagesOutput, name));
+await copyFile(join(root, 'pages', '_routes.json'), join(pagesOutput, '_routes.json'));
+const pagesWorker = join(pagesOutput, '_worker.js');
+await mkdir(pagesWorker);
+await copyFile(join(root, 'pages', '_worker.js'), join(pagesWorker, 'index.js'));
+for (const name of ['game.mjs', 'traffic.mjs']) {
+  await copyFile(join(root, 'worker', name), join(pagesWorker, name));
 }

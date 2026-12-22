@@ -16,7 +16,9 @@ Use Node.js 24 and run `npm ci`. Run `npm test` before publishing. The Worker bu
 
 The owner can sign in at [the private dashboard](https://nselivanov.pages.dev/stats/). The HTML shell is public. Reporting requires an authenticated session. To rotate the owner key, generate a fresh random 256-bit value in a password manager and use `npx wrangler secret put STATS_KEY`. Rotation invalidates existing sessions and login shortcuts. Keep all keys and shortcuts outside this repository.
 
-The client requests opt-in and respects Do Not Track and Global Privacy Control. The footer allows withdrawal. A random tab ID groups views with a 30-minute inactivity timeout. Visible seconds are cumulative, with updates on clicks, every minute and on leaving a page. Download counts measure clicks. Game starts count completed Unity loads. Closing a tab abruptly, blockers and opting out may reduce reported activity.
+The dashboard shows daily Cloudflare requests to public pages, the CV PDF and the Unity data file. Known referrers are grouped by page or source category. Cloudflare Pages and the Worker increment the same D1 counters. The GitHub Pages fallback has no server counters. The counters use ordinary HTTP requests and respect Do Not Track and Global Privacy Control. The database stores UTC dates, fixed resource and referrer labels, and totals for 90 days. Repeat requests, bots and partial file requests can count.
+
+Visitors can opt in to detailed analytics in the footer and withdraw there at any time. A random tab ID groups views with a 30-minute inactivity timeout. Visible seconds are cumulative, with updates on clicks, every minute and on leaving a page. The opt-in report measures CV clicks and completed Unity loads. Closing a tab abruptly, blockers and opting out may reduce reported activity.
 
 The D1 database holds page and link labels, times, random IDs, country, device category, recognized referrer or campaign tags. It has no visitor IP, email, full URL or raw user-agent fields. The daily cleanup removes page views older than 90 days. Use non-personal source and campaign tags such as `?utm_source=linkedin&utm_campaign=unity_jobs`.
 

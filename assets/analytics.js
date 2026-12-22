@@ -12,7 +12,6 @@
   const page = document.body.dataset.page;
   const idleLimit = 30 * 60 * 1000;
   let allowed = false;
-  let fromFooter = false;
   let suspended = false;
   let view;
   let timer;
@@ -38,22 +37,24 @@
   const panel = document.createElement('aside');
   panel.className = 'analytics-panel';
   panel.id = 'analytics';
+  panel.hidden = true;
   panel.setAttribute('aria-labelledby', 'analytics-title');
   panel.innerHTML = `
-    <strong id="analytics-title">Allow site analytics?</strong>
-    <p>Help me see which projects visitors explore, how long they stay and what they click.</p>
-    <details><summary>What gets saved?</summary>For 90 days I keep page views, visible time, clicks, game loads, traffic source, country and device type. A random ID groups activity in this tab. You can change your choice in the footer.</details>
-    <div><button type="button" value="no">Decline</button><button type="button" value="yes">Allow</button></div>
+    <strong id="analytics-title">Optional analytics is off</strong>
+    <p>To understand which pages and files people use, the Cloudflare server keeps daily request totals, including common referral sources and transitions between pages, for 90 days. These counters use no visitor IDs or browser storage.</p>
+    <details><summary>What does optional analytics save?</summary>A random tab ID groups page views, visible time, selected clicks, game loads, traffic source, country and device type. This data is kept for 90 days. You can turn this off here at any time.</details>
+    <div><button type="button" value="no">Keep off</button><button type="button" value="yes">Allow</button></div>
   `;
   document.body.append(panel);
   settings.setAttribute('aria-controls', panel.id);
+  settings.setAttribute('aria-expanded', 'false');
 
   function showPanel(open) {
-    panel.querySelector('strong').textContent = allowed ? 'Analytics is on' : 'Allow site analytics?';
-    panel.querySelector('[value="no"]').textContent = allowed ? 'Turn off' : 'Decline';
-    panel.querySelector('[value="yes"]').textContent = allowed ? 'Keep on' : 'Allow';
+    const restoreFocus = !open && panel.contains(document.activeElement);
     panel.hidden = !open;
     settings.setAttribute('aria-expanded', String(open));
+    if (open) panel.querySelector('button').focus();
+    else if (restoreFocus) settings.focus({ preventScroll: true });
   }
 
   function setChoice(choice) {
@@ -61,7 +62,10 @@
     allowed = choice === 'yes' && !blocked;
     settings.textContent = blocked ? 'Analytics off (browser setting)' : 'Analytics settings';
     settings.disabled = Boolean(blocked);
-    showPanel(!blocked && !choice);
+    panel.querySelector('strong').textContent = allowed ? 'Optional analytics is on' : 'Optional analytics is off';
+    panel.querySelector('[value="no"]').textContent = allowed ? 'Turn off' : 'Keep off';
+    panel.querySelector('[value="yes"]').textContent = allowed ? 'Keep on' : 'Allow';
+    if (blocked) showPanel(false);
     if (allowed) {
       resume();
     } else {
@@ -71,24 +75,16 @@
     }
   }
 
-  settings.addEventListener('click', () => {
-    fromFooter = panel.hidden;
-    showPanel(panel.hidden);
-    if (!panel.hidden) panel.querySelector('button').focus();
-  });
+  settings.addEventListener('click', () => showPanel(panel.hidden));
   panel.addEventListener('click', event => {
     if (event.target.tagName !== 'BUTTON') return;
     const choice = event.target.value;
     try { localStorage.setItem(consentKey, choice); } catch {}
     setChoice(choice);
-    if (fromFooter) settings.focus({ preventScroll: true });
-    else document.querySelector('#unity-canvas')?.focus({ preventScroll: true });
+    showPanel(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.hidden) {
-      if (panel.contains(document.activeElement)) settings.focus({ preventScroll: true });
-      showPanel(false);
-    }
+    if (event.key === 'Escape' && !panel.hidden) showPanel(false);
   });
   window.addEventListener('storage', event => {
     if (event.key === consentKey || event.key === null) setChoice(storedChoice());

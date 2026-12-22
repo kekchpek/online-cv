@@ -1,6 +1,7 @@
 import { validEvent, saveEvent, report, prune } from './analytics.mjs';
 import { serveGame } from './game.mjs';
 import { repoStars } from './stars.mjs';
+import { pruneTraffic, scheduleTraffic, trafficReport } from './traffic.mjs';
 
 const cookieName = '__Host-cvstats';
 const maxAge = 30 * 86400;
@@ -88,18 +89,26 @@ async function api(request, env, url) {
     .bind(digest, Date.now()).first()) return reply(401);
   const days = Number(url.searchParams.get('days') || 7);
   if (![1, 7, 30, 90].includes(days)) return reply(400);
-  const data = await report(env.DB, days);
-  return reply(200, { 'Content-Type': 'application/json; charset=utf-8' }, JSON.stringify(data));
+  const [data, traffic] = await Promise.all([
+    report(env.DB, days),
+    trafficReport(env.DB, days).catch(() => {
+      console.error('Could not read the traffic counters');
+      return null;
+    })
+  ]);
+  return reply(200, { 'Content-Type': 'application/json; charset=utf-8' }, JSON.stringify({ ...data, traffic }));
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/stars') return repoStars(request);
     if (url.pathname.startsWith('/api/')) return api(request, env, url);
-    return (await serveGame(request, env)) ?? env.ASSETS.fetch(request);
+    const response = (await serveGame(request, env)) ?? await env.ASSETS.fetch(request);
+    scheduleTraffic(ctx, env.DB, request, response);
+    return response;
   },
   async scheduled(_event, env) {
-    await prune(env.DB);
+    await Promise.all([prune(env.DB), pruneTraffic(env.DB)]);
   }
 };

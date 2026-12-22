@@ -37,10 +37,7 @@
 
     <section id="report" aria-labelledby="report-title" hidden>
       <header class="intro">
-        <div>
-          <h1 id="report-title">Аналитика портфолио</h1>
-          <p>Посещения, чтение страниц и переходы по ссылкам</p>
-        </div>
+        <h1 id="report-title">Аналитика портфолио</h1>
         <div class="period-control">
           <div class="periods" aria-label="Период отчёта" role="group">
             <button type="button" data-days="1" aria-pressed="false">Сегодня</button>
@@ -54,7 +51,48 @@
 
       <p id="report-state" class="report-state" role="status"></p>
 
-      <div id="report-data">
+      <section id="traffic" class="panel traffic" aria-labelledby="traffic-title" hidden>
+        <header class="section-top">
+          <h2 id="traffic-title">Серверные запросы</h2>
+          <dl id="traffic-summary" class="traffic-summary" hidden>
+            <dt>Всего запросов</dt><dd id="traffic-total">—</dd>
+          </dl>
+        </header>
+        <p class="rank-note">Запросы к страницам и файлам на Cloudflare. Повторные запросы, боты и загрузка файла по частям могут попасть в счётчик.</p>
+        <p id="traffic-state" class="empty"></p>
+        <div id="traffic-tables" class="traffic-tables" hidden>
+          <div>
+            <h3 id="resources-title">Страницы и файлы</h3>
+            <div class="table-wrap">
+              <table aria-labelledby="resources-title">
+                <thead><tr><th scope="col">Страница или файл</th><th scope="col">Запросы</th></tr></thead>
+                <tbody id="traffic-resources"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 id="transitions-title">Откуда перешли</h3>
+            <div class="table-wrap">
+              <table aria-labelledby="transitions-title">
+                <thead><tr><th scope="col">Источник</th><th scope="col">Страница или файл</th><th scope="col">Запросы</th></tr></thead>
+                <tbody id="traffic-transitions"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <details id="traffic-days" class="day-details" hidden>
+          <summary id="traffic-days-title">Запросы по дням</summary>
+          <div class="table-wrap">
+            <table aria-labelledby="traffic-days-title">
+              <thead><tr><th scope="col">Дата (UTC)</th><th scope="col">Запросы</th></tr></thead>
+              <tbody id="traffic-daily"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section id="report-data" aria-labelledby="consented-title">
+        <h2 id="consented-title">Аналитика с согласия посетителей</h2>
         <dl class="kpis">
           <div class="kpi"><dt>Визиты</dt><dd id="visits">—</dd></div>
           <div class="kpi"><dt>Просмотры</dt><dd id="views">—</dd></div>
@@ -66,7 +104,7 @@
 
         <section class="panel activity" aria-labelledby="activity-title">
           <header class="section-top">
-            <h2 id="activity-title">Активность по дням</h2>
+            <h3 id="activity-title">Активность по дням</h3>
             <ul id="legend" class="legend" hidden>
               <li><span class="dot visits-color"></span>Визиты</li>
               <li><span class="dot views-color"></span>Просмотры</li>
@@ -89,29 +127,29 @@
 
         <div class="rank-grid">
           <section class="panel rank wide" aria-labelledby="pages-title">
-            <h2 id="pages-title">Страницы</h2>
+            <h3 id="pages-title">Страницы</h3>
             <p class="rank-note">Просмотры и среднее время на просмотр</p>
             <ol id="pages" class="ranking"></ol>
           </section>
           <section class="panel rank wide" aria-labelledby="links-title">
-            <h2 id="links-title">Ссылки и кнопки</h2>
+            <h3 id="links-title">Ссылки и кнопки</h3>
             <p class="rank-note">Количество кликов</p>
             <ol id="links" class="ranking"></ol>
           </section>
           <section class="panel rank" aria-labelledby="sources-title">
-            <h2 id="sources-title">Источники</h2>
+            <h3 id="sources-title">Источники</h3>
             <ol id="sources" class="ranking"></ol>
           </section>
           <section class="panel rank" aria-labelledby="countries-title">
-            <h2 id="countries-title">Страны</h2>
+            <h3 id="countries-title">Страны</h3>
             <ol id="countries" class="ranking"></ol>
           </section>
           <section class="panel rank" aria-labelledby="devices-title">
-            <h2 id="devices-title">Устройства</h2>
+            <h3 id="devices-title">Устройства</h3>
             <ol id="devices" class="ranking"></ol>
           </section>
           <section class="panel rank" aria-labelledby="campaigns-title">
-            <h2 id="campaigns-title">Кампании</h2>
+            <h3 id="campaigns-title">Кампании</h3>
             <ol id="campaigns" class="ranking"></ol>
           </section>
         </div>
@@ -128,17 +166,17 @@
         </details>
         <section class="panel recent" aria-labelledby="recent-title">
           <header class="section-top">
-            <h2 id="recent-title">Последние визиты</h2>
+            <h3 id="recent-title">Последние визиты</h3>
             <p class="rank-note">Время начала по UTC</p>
           </header>
           <p id="recent-empty" class="empty" hidden>За этот период визитов пока нет.</p>
           <ul id="recent" class="visit-list"></ul>
         </section>
-      </div>
+      </section>
 
       <footer class="method">
         <h2>Как считаются данные</h2>
-        <p>В отчёт попадают только визиты с согласия посетителей. Активное время считается в секундах, пока страница открыта в видимой вкладке. Один визит объединяет просмотры во вкладке до 30 минут бездействия. Клик по CV означает нажатие кнопки скачивания. Запуск игры засчитывается после загрузки Smith Clicker. Имена посетителей не собираются. Страна указана приблизительно. Выбранный период включает текущий день по UTC.</p>
+        <p>Выбранный период включает текущий день по UTC. После включения аналитики активное время считается в секундах, пока страница открыта в видимой вкладке. Один визит объединяет просмотры во вкладке до 30 минут бездействия. Клик по CV означает нажатие кнопки скачивания. Запуск игры засчитывается после загрузки Smith Clicker. Страна указана приблизительно.</p>
       </footer>
     </section>
 

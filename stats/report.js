@@ -25,13 +25,20 @@ const visitDate = new Intl.DateTimeFormat('ru-RU', {
 
 const metrics = ['visits', 'views', 'seconds', 'downloads', 'clicks', 'plays'];
 const categories = ['pages', 'links', 'sources', 'countries', 'devices', 'campaigns'];
-const rankIds = [...categories, 'recent', 'daily-rows'];
+const listIds = [...categories, 'recent', 'daily-rows', 'traffic-resources', 'traffic-transitions', 'traffic-daily'];
 const pageNames = new Map([
   ['/', 'Главная'], ['Home', 'Главная'],
   ['/experience/', 'Опыт'], ['Experience', 'Опыт'],
   ['/projects/', 'Проекты'], ['Pet Projects', 'Проекты'], ['Projects', 'Проекты'],
   ['/open-source/', 'Открытый код'], ['Open source', 'Открытый код'], ['Open Source', 'Открытый код'],
   ['/games/smith-clicker/', 'Smith Clicker'],
+]);
+const trafficNames = new Map([
+  ['CV PDF', 'Резюме (PDF)'],
+  ['Smith Clicker game data', 'Файл игры Smith Clicker'],
+  ['Direct / unknown', 'Прямой или неизвестный'],
+  ['Site / unknown page', 'Сайт портфолио, страница неизвестна'],
+  ['Other sites', 'Другие сайты'],
 ]);
 const deviceNames = new Map([
   ['desktop', 'Компьютер'], ['mobile', 'Телефон'], ['tablet', 'Планшет'],
@@ -112,8 +119,10 @@ function showLogin() {
   chart.width = 0;
   chart.height = 0;
   byId('range').textContent = '';
+  byId('traffic').hidden = true;
+  byId('traffic-total').textContent = '—';
   for (const id of metrics) byId(id).textContent = '—';
-  for (const id of rankIds) byId(id).replaceChildren();
+  for (const id of listIds) byId(id).replaceChildren();
   keyInput.focus();
 }
 
@@ -229,6 +238,7 @@ function dailySeries(rows, period) {
 }
 
 function renderReport(data) {
+  renderTraffic(data.traffic);
   for (const id of metrics) {
     byId(id).textContent = id === 'seconds' ? duration(data[id]) : numbers.format(count(data[id]));
   }
@@ -241,6 +251,31 @@ function renderReport(data) {
   renderActivity();
   for (const id of categories) renderRanking(id, data[id] || []);
   renderRecent(data.recent || []);
+}
+
+function renderTraffic(traffic) {
+  const total = count(traffic?.total);
+  const state = byId('traffic-state');
+  const daily = traffic?.daily || [];
+  byId('traffic').hidden = false;
+  byId('traffic-summary').hidden = !traffic;
+  byId('traffic-total').textContent = numbers.format(total);
+  state.hidden = total > 0;
+  state.textContent = traffic ? 'За этот период запросов пока нет.' : 'Серверные данные пока недоступны.';
+  byId('traffic-tables').hidden = total === 0;
+  byId('traffic-days').hidden = daily.length === 0;
+
+  const nameFor = name => pageNames.get(name) || trafficNames.get(name) || name;
+  function row(labels, requests) {
+    const element = el('tr');
+    for (const label of labels) element.append(el('td', label));
+    element.append(el('td', numbers.format(count(requests))));
+    return element;
+  }
+
+  byId('traffic-resources').replaceChildren(...(traffic?.resources || []).map(({ name, count }) => row([nameFor(name)], count)));
+  byId('traffic-transitions').replaceChildren(...(traffic?.transitions || []).map(({ from, to, count }) => row([nameFor(from), nameFor(to)], count)));
+  byId('traffic-daily').replaceChildren(...daily.map(({ day, count }) => row([shortDate.format(new Date(day))], count)));
 }
 
 function renderRanking(id, entries) {
