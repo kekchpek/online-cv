@@ -108,7 +108,7 @@ h3 { font-size: 24px; letter-spacing: -.035em; }
   border-bottom: 1px solid #ffffff0f;
 }
 .hero-inner { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; padding-block: 42px 48px; }
-.blueprint { width: 100%; max-height: 390px; pointer-events: none; user-select: none; }
+.hero-fractal { width: 100%; max-height: 390px; object-fit: contain; pointer-events: none; user-select: none; }
 .intro { position: relative; z-index: 1; }
 .profile, .location, .socials { display: flex; align-items: center; }
 .profile { gap: 17px; margin-bottom: 16px; }
@@ -402,7 +402,7 @@ dialog::backdrop { background: #040912ce; backdrop-filter: blur(7px); }
   .socials { margin-top: 20px; }
   .featured { padding-top: 27px; }
   .section-title { margin-bottom: 21px; }
-  .blueprint { max-height: 340px; }
+  .hero-fractal { max-height: 340px; }
 }
 @media (max-width: 1340px) {
   .container { width: 90%; }
@@ -476,7 +476,7 @@ dialog::backdrop { background: #040912ce; backdrop-filter: blur(7px); }
   .container { width: calc(100% - 44px); }
   .hero { background: linear-gradient(140deg, #0d212b, transparent 80%); }
   .hero-inner { display: block; padding-block: 34px; }
-  .blueprint { display: none; }
+  .hero-fractal { display: none; }
   .hero h1 { font-size: clamp(36px, 10.1vw, 58px); }
   .role { font-size: clamp(30px, 8.5vw, 42px); text-wrap: balance; }
   .portrait { width: 64px; height: 64px; }
