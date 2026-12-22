@@ -29,28 +29,28 @@
   max-height: calc(100dvh - 28px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
   overflow: auto;
   padding: 16px 18px;
-  background: #101b29;
-  color: #c1ccdc;
-  border: 1px solid #354659;
+  background: var(--analytics-bg, #101b29);
+  color: var(--analytics-text, #c1ccdc);
+  border: 1px solid var(--analytics-line, #354659);
   border-radius: 16px;
-  box-shadow: 0 6px 36px #0007;
+  box-shadow: 0 6px 24px #0002;
   font-size: 14px;
   line-height: 1.45;
 }
-.analytics-panel strong { color: #fff; font-size: 16px; }
+.analytics-panel strong { color: var(--analytics-heading, #fff); font-size: 16px; }
 .analytics-panel p { margin: 4px 0; }
 .analytics-panel details { margin-bottom: 12px; }
-.analytics-panel summary { cursor: pointer; color: #b6ccdf; text-decoration: underline; text-underline-offset: .2em; }
+.analytics-panel summary { cursor: pointer; color: var(--analytics-text, #b6ccdf); text-decoration: underline; text-underline-offset: .2em; }
 .analytics-panel div { display: flex; gap: 12px; }
 .analytics-panel button {
   flex: 1;
-  background: #142c32;
-  color: #5ff4c5;
-  border: 1px solid #5ff4c580;
+  background: var(--analytics-action-bg, #142c32);
+  color: var(--analytics-action, #5ff4c5);
+  border: 1px solid var(--analytics-action, #5ff4c580);
   border-radius: 10px;
   min-height: 40px;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
-.analytics-panel button:is(:hover, :focus-visible) { color: #fff; border-color: #5ff4c5; }
+.analytics-panel button:is(:hover, :focus-visible) { color: var(--analytics-heading, #fff); border-color: var(--analytics-action, #5ff4c5); }
