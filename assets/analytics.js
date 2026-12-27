@@ -28,7 +28,7 @@
     try { sessionStorage.removeItem(sessionKey); } catch {}
   }
 
-  const footer = document.querySelector('.footer-row, #controls');
+  const footer = document.querySelector('.footer-row');
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.className = 'analytics-settings';
@@ -42,7 +42,7 @@
   panel.innerHTML = `
     <strong id="analytics-title">Optional analytics is off</strong>
     <p>To understand which pages and files people use, the Cloudflare server keeps daily request totals, including common referral sources and transitions between pages, for 90 days. These counters use no visitor IDs or browser storage.</p>
-    <details><summary>What does optional analytics save?</summary>A random tab ID groups page views, visible time, selected clicks, game loads, traffic source, country and device type. This data is kept for 90 days. You can turn this off here at any time.</details>
+    <details><summary>What does optional analytics save?</summary>A random tab ID groups page views, visible time, selected clicks, traffic source, country and device type. This data is kept for 90 days. You can turn this off here at any time.</details>
     <div><button type="button" value="no">Keep off</button><button type="button" value="yes">Allow</button></div>
   `;
   document.body.append(panel);
@@ -147,12 +147,6 @@
     }).catch(() => {});
   }
 
-  function gameReady() {
-    if (!view || view.ready || view.since === null || !document.querySelector('#loading')?.hidden) return;
-    view.ready = true;
-    send('click', 'Smith Clicker ready');
-  }
-
   function pause() {
     clearInterval(timer);
     if (!view || view.since === null) return;
@@ -182,7 +176,6 @@
     view.session.last = now;
     save();
     if (fresh) send('view');
-    if (page === 'Smith Clicker') gameReady();
     timer = setInterval(() => {
       expire();
       if (view) send('time');
@@ -213,7 +206,6 @@
   }
   document.addEventListener('click', linkClick, true);
   document.addEventListener('auxclick', event => { if (event.button === 1) linkClick(event); }, true);
-  window.addEventListener('smith-ready', gameReady);
   document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
   window.addEventListener('pagehide', () => {
     suspended = true;

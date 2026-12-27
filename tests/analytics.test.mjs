@@ -30,7 +30,7 @@ test('reject unrecognized link labels, free text, URLs, and malformed events', (
     { source: 'foo@example.org' }, { campaign: 'with space' }, { seconds: -1 }, { sid: null }]) {
     assert.equal(validEvent({ ...e, ...changes }), false);
   }
-  for (const path of ['index.html', 'projects/index.html', 'experience/index.html', 'games/smith-clicker/index.html']) {
+  for (const path of ['index.html', 'projects/index.html', 'experience/index.html']) {
     const html = readFileSync(new URL('../' + path, import.meta.url), 'utf8');
     assert.match(html, /assets\/analytics\.js/);
     for (const [, label] of html.matchAll(/data-event="([^"]+)"/g)) {

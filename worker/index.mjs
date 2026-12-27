@@ -1,5 +1,4 @@
 import { validEvent, saveEvent, report, prune } from './analytics.mjs';
-import { serveGame } from './game.mjs';
 import { repoStars } from './stars.mjs';
 import { pruneTraffic, scheduleTraffic, trafficReport } from './traffic.mjs';
 
@@ -104,7 +103,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/stars') return repoStars(request);
     if (url.pathname.startsWith('/api/')) return api(request, env, url);
-    const response = (await serveGame(request, env)) ?? await env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
     scheduleTraffic(ctx, env.DB, request, response);
     return response;
   },

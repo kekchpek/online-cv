@@ -160,24 +160,17 @@ h3 { font-size: 23px; letter-spacing: -.03em; }
 .heading-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 7px 20px; }
 .categories { display: flex; flex-wrap: wrap; gap: 6px 21px; margin-top: 15px; }
 .categories a { font-size: 15px; font-weight: 500; }
-.release, .prototype { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(22px, 4vw, 38px); align-items: start; padding-block: 25px; border-top: 1px solid var(--line); }
+.release { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(22px, 4vw, 38px); align-items: start; padding-block: 25px; border-top: 1px solid var(--line); }
 .release .cover { aspect-ratio: 616 / 353; }
-.release h2, .prototype h2 { margin-top: 5px; }
-.release-info > p:not(.kicker, .byline), .prototype h2 + p { margin-top: 7px; }
+.release h2 { margin-top: 5px; }
+.release-info > p:not(.kicker, .byline) { margin-top: 7px; }
 .kicker, .more, .jam-links a, .back-top, .reviews { display: inline-flex; align-items: center; gap: 6px; }
 .kicker { flex-wrap: wrap; color: var(--muted); font-size: 13px; font-weight: 600; }
 .kicker .icon { width: 15px; height: 15px; }
 .reviews { flex-wrap: wrap; margin-top: 10px; font-size: 14px; }
 .reviews .icon { width: 15px; height: 15px; }
 .release small { display: block; color: var(--muted); font-size: 12px; }
-.release .stores, .prototype .stores { margin-top: 11px; }
-.preview { display: grid; place-items: center; }
-.preview img, .preview span { grid-area: 1 / 1; }
-.preview img { border-radius: 5px; width: 100%; }
-.preview span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #181f1de0; color: white; }
-.preview:hover span { background: var(--accent-dark); }
-.preview .icon { margin-left: 2px; }
-.language { font-size: 13px; color: var(--muted); }
+.release .stores { margin-top: 11px; }
 .project-group { border-top: 1px solid var(--line); margin-top: 17px; padding-top: 25px; }
 .project-group h2 { display: flex; align-items: center; gap: 9px; font-size: 26px; }
 .project-group h2 .icon { color: var(--accent); }
@@ -186,6 +179,7 @@ h3 { font-size: 23px; letter-spacing: -.03em; }
 .jam, .library { display: grid; align-items: start; padding-block: 16px; }
 .jam { grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); gap: 12px; }
 .jam .cover { aspect-ratio: 16/10; margin-top: 3px; }
+.jam .bubble-jump { aspect-ratio: 16/9; }
 .jam h3, .library h3 { font-size: 20px; margin-block: 3px 4px; }
 .jam p, .library p { font-size: 15px; }
 .jam-year { color: var(--muted); font-size: 13px; line-height: 1.4; }
@@ -268,8 +262,8 @@ dialog::backdrop { background: #1b261a68; }
   .card-info .contribution { font-size: 15px; }
   .project-links { display: block; }
   .project-links .store { min-height: 27px; }
-  .release, .prototype { grid-template-columns: 1fr; gap: 13px; padding-block: 18px; }
-  .release > .cover, .prototype > .preview { width: min(100%, 380px); }
+  .release { grid-template-columns: 1fr; gap: 13px; padding-block: 18px; }
+  .release > .cover { width: min(100%, 380px); }
   .project-group { margin-top: 10px; padding-top: 19px; }
 }
 @media (max-width: 365px) {

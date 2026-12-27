@@ -1,6 +1,6 @@
 const projects = new Set([
   'UnityMVVM', 'DragonData', 'AsyncReactAwait', 'WaterSurface',
-  'global-game-jam-2026', 'LaughGame'
+  'global-game-jam-2026', 'GlobalGameJam2025', 'LaughGame'
 ]);
 
 export async function repoStars(request) {

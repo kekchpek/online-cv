@@ -108,7 +108,7 @@ main { padding-block: 42px 52px; }
 .range { text-align: right; color: var(--muted); font-size: .8rem; margin-top: 5px; min-height: 1.55em; }
 .report-state { margin: -7px 0 16px; font-size: .9rem; color: var(--muted); }
 .report-state.is-error { color: var(--error); }
-.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 17px; }
+.kpis { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 12px; margin-bottom: 17px; }
 .kpi {
   min-width: 0;
   padding: 17px 15px 15px;
@@ -210,7 +210,7 @@ progress::-moz-progress-bar { background: var(--mint); border-radius: 12px; }
 .campaign-tool label { flex: 1 1 190px; min-width: 0; font-size: .9rem; }
 .campaign-tool input { display: block; width: 100%; margin-top: 4px; background: var(--surface-deep); border: 1px solid var(--border); border-radius: 9px; color: var(--heading); padding: 9px; }
 @media (max-width: 940px) {
-  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; }
 }
 @media (max-width: 800px) {
   main { padding-top: 28px; }

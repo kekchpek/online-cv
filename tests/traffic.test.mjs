@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
-import { GAME_DATA_PATH } from '../worker/game.mjs';
 import { recordTraffic, pruneTraffic, scheduleTraffic, trafficReport } from '../worker/traffic.mjs';
 
 const production = 'https://nselivanov.pages.dev';
@@ -41,20 +40,17 @@ test('stores only daily totals with known destination and coarse referrer labels
     [request('/projects/index.html', { Referer: `${production}/experience/` }), response(304)],
     [request('/', { Referer: 'https://www.linkedin.com/in/private?auth=private' }), response()],
     [request('/experience/', { Referer: 'https://kekchpek.github.io/online-cv/projects/?private=yes' }), response()],
-    [request('/games/smith-clicker/', { Referer: 'https://online-cv.kekchpekk.workers.dev/' }), response()],
-    [request(GAME_DATA_PATH, { Referer: `${production}/games/smith-clicker/` }), response()],
     [request(pdfPath, { Referer: 'https://linkedin.com.example.org/private' }), response(206)],
     [request('/open-source/'), response()],
   ];
   await Promise.all(requests.map(([req, res]) => recordTraffic(db, req, res, now)));
 
   const report = await trafficReport(db, 1, now);
-  assert.equal(report.total, 8);
-  assert.deepEqual(report.daily, [{ day: '2026-12-22', count: 8 }]);
+  assert.equal(report.total, 6);
+  assert.deepEqual(report.daily, [{ day: '2026-12-22', count: 6 }]);
   assert.deepEqual(report.resources, [
     { name: 'Pet Projects', count: 2 }, { name: 'CV PDF', count: 1 }, { name: 'Experience', count: 1 },
-    { name: 'Home', count: 1 }, { name: 'Open source', count: 1 }, { name: 'Smith Clicker', count: 1 },
-    { name: 'Smith Clicker game data', count: 1 },
+    { name: 'Home', count: 1 }, { name: 'Open source', count: 1 },
   ]);
   assert.deepEqual(report.transitions, [
     { from: 'Experience', to: 'Pet Projects', count: 2 },
@@ -62,11 +58,9 @@ test('stores only daily totals with known destination and coarse referrer labels
     { from: 'LinkedIn', to: 'Home', count: 1 },
     { from: 'Other sites', to: 'CV PDF', count: 1 },
     { from: 'Pet Projects', to: 'Experience', count: 1 },
-    { from: 'Site / unknown page', to: 'Smith Clicker', count: 1 },
-    { from: 'Smith Clicker', to: 'Smith Clicker game data', count: 1 },
   ]);
   const rows = sql.prepare('SELECT * FROM traffic_daily').all();
-  assert.equal(rows.length, 7);
+  assert.equal(rows.length, 5);
   assert.deepEqual(Object.keys(rows[0]), ['day', 'resource', 'source', 'count']);
   assert.ok(rows.every(row => row.day === Math.floor(now / day)));
   assert.doesNotMatch(JSON.stringify(rows), /https?:|private|192\.0\.2\.1|linkedin\.com/i);
@@ -77,6 +71,8 @@ test('ignores requests outside the public resources, speculative traffic and pri
   const ignored = [
     [request('/stats/'), response()], [request('/api/event'), response()],
     [request('/assets/site.css'), response()], [request(`${production}//index.html`), response()],
+    [request('/games/smith-clicker/'), response()],
+    [request('/games/smith-clicker/Build/Web.data.unityweb'), response()],
     [request('/projects'), response(301)], [request('/experience/'), response(404)],
     [request('/experience/', {}, production, 'HEAD'), response()],
     [request('/', { 'Sec-Purpose': 'prefetch;prerender' }), response()],
@@ -90,8 +86,10 @@ test('ignores requests outside the public resources, speculative traffic and pri
 
   await recordTraffic(db, request('/', { Referer: 'http://127.0.0.1:8787/projects/' }, 'http://127.0.0.1:8787'), response(), now);
   await recordTraffic(db, request('/', {}, 'https://online-cv.kekchpekk.workers.dev'), response(), now);
+  await recordTraffic(db, request('/', { Referer: 'https://online-cv.kekchpekk.workers.dev/' }), response(), now);
   assert.deepEqual((await trafficReport(db, 1, now)).transitions, [
     { from: 'Direct / unknown', to: 'Home', count: 1 }, { from: 'Pet Projects', to: 'Home', count: 1 },
+    { from: 'Site / unknown page', to: 'Home', count: 1 },
   ]);
 });
 

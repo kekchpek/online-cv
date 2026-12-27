@@ -1,4 +1,4 @@
-// The six links already contain a snapshot for offline and no-script views.
+// Repository links already contain a snapshot for offline and no-script views.
 (async () => {
   const endpoint = location.hostname === 'kekchpek.github.io'
     ? 'https://nselivanov.pages.dev/api/stars' : '/api/stars';

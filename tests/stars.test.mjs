@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { repoStars } from '../worker/stars.mjs';
 
-test('one cached request serves all six project links, including zero stars', async t => {
+test('one cached request serves all project links, including zero stars', async t => {
   const page = readFileSync(new URL('../projects/index.html', import.meta.url), 'utf8');
   const links = [...page.matchAll(/href="https:\/\/github.com\/kekchpek\/([^"/]+)"[^>]*>[^\n]*?class="repo-stars"[^>]*>(\d+)<\/span>/g)];
   const names = new Set(links.map(([, name]) => name));
-  assert.equal(names.size, 6);
+  assert.equal(names.size, 7);
   assert.equal(links.length, names.size);
 
   const items = [...names].map((name, i) => ({ name, stargazers_count: i }));

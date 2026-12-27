@@ -242,6 +242,7 @@ function renderReport(data) {
   for (const id of metrics) {
     byId(id).textContent = id === 'seconds' ? duration(data[id]) : numbers.format(count(data[id]));
   }
+  byId('plays').parentElement.hidden = count(data.plays) === 0;
 
   chartDays = dailySeries(data.daily || [], [1, 7, 30, 90].includes(data.days) ? data.days : days);
   const first = chartDays[0].day;

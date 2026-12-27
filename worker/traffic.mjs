@@ -1,5 +1,3 @@
-import { GAME_DATA_PATH } from './game.mjs';
-
 const millisecondsPerDay = 86400000;
 const retentionDays = 90;
 const countedStatuses = new Set([200, 206, 304]);
@@ -12,11 +10,9 @@ const pages = new Map([
   ['/experience', 'Experience'],
   ['/projects', 'Pet Projects'],
   ['/open-source', 'Open source'],
-  ['/games/smith-clicker', 'Smith Clicker'],
 ]);
 const files = new Map([
   ['/assets/Nikolai-Selivanov-CV.pdf', 'CV PDF'],
-  [GAME_DATA_PATH, 'Smith Clicker game data'],
 ]);
 const referrerSites = new Map([
   ['linkedin.com', 'LinkedIn'], ['lnkd.in', 'LinkedIn'], ['github.com', 'GitHub'],
