@@ -1,4 +1,7 @@
-const projects = new Set(['UnityMVVM', 'DragonData']);
+const projects = new Set([
+  'UnityMVVM', 'DragonData', 'AsyncReactAwait', 'WaterSurface',
+  'global-game-jam-2026', 'GlobalGameJam2025', 'LaughGame'
+]);
 
 export async function repoStars(request) {
   if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
