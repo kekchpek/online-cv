@@ -7,7 +7,7 @@ test('one cached request serves all project links, including zero stars', async 
   const page = readFileSync(new URL('../projects/index.html', import.meta.url), 'utf8');
   const links = [...page.matchAll(/href="https:\/\/github.com\/kekchpek\/([^"/]+)"[^>]*>[^\n]*?class="repo-stars"[^>]*>(\d+)<\/span>/g)];
   const names = new Set(links.map(([, name]) => name));
-  assert.equal(names.size, 7);
+  assert.deepEqual(names, new Set(['UnityMVVM', 'DragonData']));
   assert.equal(links.length, names.size);
 
   const items = [...names].map((name, i) => ({ name, stargazers_count: i }));
@@ -19,7 +19,7 @@ test('one cached request serves all project links, including zero stars', async 
   } };
   t.after(() => { delete globalThis.caches; });
   const github = t.mock.method(globalThis, 'fetch', async () =>
-    Response.json([...items, { name: 'other', stargazers_count: 77 }]));
+    Response.json([...items, { name: 'AsyncReactAwait', stargazers_count: 77 }]));
   const url = 'https://nselivanov.pages.dev/api/stars';
   for (const path of [url, url + '?test=1']) {
     const response = await repoStars(new Request(path));

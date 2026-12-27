@@ -27,7 +27,3 @@ The D1 database holds page and link labels, times, random IDs, country, device c
 The figures are snapshots. Keep the two [Unlucky Mummy](https://store.steampowered.com/app/4396620/Unlucky_Mummy/#app_reviews_hash) review summaries on Home and Pet Projects in sync, including the review date. Use Steam’s all-time rating.
 
 The download milestones on Home come from [Playrix’s ninth anniversary figures](https://wnhub.io/news/other/item-52527), the combined iOS and Android figure for Mighty Match, and [Product Madness](https://www.productmadness.com/games/cashman-casino/). The monthly player count in Experience is a separate metric.
-
-## Artwork
-
-`assets/99-bubble-jump.webp` is adapted from [the team’s 99 Bubble Jump artwork](https://globalgamejam.org/games/2025/99-bubble-jump-1), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
